@@ -6,9 +6,9 @@ Last updated: 2026-12-21
 
 **Stage S0, Step 1 — read-only audit: complete. STOP here.** D1–D4 responses
 have been received; D5–D6 are deferred. S1 remains unstarted. The local Git
-baseline is committed and tagged; the working tree is waiting for remote push
-by Mashhud. No build, source edit, move, formatting, or deletion was performed
-for this Git setup task.
+baseline is committed and tagged; `main` and `s0-baseline` were pushed to
+`origin` after the user's instruction. No build, source edit, move, formatting,
+or deletion was performed for this Git setup task.
 
 ## Authority and audit report
 
@@ -48,9 +48,10 @@ for this Git setup task.
 - `screenshots/` measured 87 MB and is excluded by `.gitignore`; no screenshot
   files were committed. `.gitignore` contains `node_modules/`, `.DS_Store`,
   `*.log`, and `screenshots/`.
-- Status: **waiting for remote push by Mashhud**. No remote was configured and
-  no push was attempted.
-- This file update is intended as the second commit after the baseline.
+- Remote: `origin` → `https://github.com/Zunahr/health-zunahr-site.git`.
+- Push status: **pushed by Copilot after the user's instruction**. The baseline
+  branch and `s0-baseline` tag are present on `origin`; no force-push was used.
+- This push-status correction is a documentation-only follow-up commit.
 
 ## What changed from the reference / current project state
 
@@ -106,6 +107,5 @@ sha256sum design/original/zunahr_doctors.original.html site/index.html
 git status --short --branch
 ```
 
-Use `git status --short --branch` to confirm the tree is clean. Push is
-intentionally not configured or run; wait for Mashhud to set a remote and push.
-Do not run a build or edit source while S1 is prohibited.
+Use `git status --short --branch` to confirm the tree is clean. Do not run a
+build or edit source while S1 is prohibited.
