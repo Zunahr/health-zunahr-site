@@ -4,10 +4,10 @@ Last updated: 2026-12-21
 
 ## Current stage
 
-**Stage S1 — English copy only.** The hero increment is complete in
-`site/index.html`; no layout, style, element, class, or Bangla copy changed.
-Continue with “What we help,” then how we work, calculator, contact/modal,
-footer, and metadata. Commit and push each increment on `s1-words` only.
+**Stage S1 — English copy only.** The hero and “What we help” increments are
+complete in `site/index.html`; no layout, style, element, class, or Bangla copy
+changed. Continue with how we work, calculator, contact/modal, footer, and
+metadata. Commit and push each increment on `s1-words` only.
 Decisions D1–D4 are set; D5–D6 remain deferred.
 
 ## Authority and audit report
@@ -29,7 +29,7 @@ Decisions D1–D4 are set; D5–D6 remain deferred.
   `16d3ab70b4cbb2bd9229698090ad19a3c9b38bae3e4d9f304c43c11cc2a97c56`.
   It exactly matches the untouched founder download in Downloads.
 - Working copy: `site/index.html`, SHA-256
-  `1a29759631c25c1aafb56ca3b2b08f42c3632caccad50656a9cafb023b60ca81`.
+  `7944f94696d4104a2abd1e33b6a9ef2e71dae6d0b78516dc02fa205a3801a77b`.
 - Ordered class attributes: 273 in each file and identical; newline-joined list
   SHA-256
   `814cb2de16ee74d5ec03bc6c5cb586a853552c9e910fc5d665fc82c83b2f82c3`.
@@ -43,6 +43,8 @@ Decisions D1–D4 are set; D5–D6 remain deferred.
 - Branch: `s1-words`, based on pushed `main`; push only `s1-words`, never force.
 - Hero: supporting sentence now matches D2; unsupported data-handling phrases
   in the hero have been removed; visible domain text is now `health.zunahr.com`.
+- What we help: retained all four cards while removing the unsupported “free
+  trial” and data-handling statements from these cards.
 - Screenshot diagnosis: with reduced motion, fonts loaded, scroll reset,
   scrollbar hidden, and the dot-wave pinned, normal recaptures differed by
   0.878510% at 390px and 0% at 1280px. A comparison-only style that also hides
@@ -114,11 +116,12 @@ Decisions D1–D4 are set; D5–D6 remain deferred.
 
 ## Next step
 
-Continue the “What we help” increment in `site/index.html` only. Remove the
-unverified free-trial and data-handling claims, retain the four existing cards,
-update this file and `REMOVED_CLAIMS.md`, verify the ordered class-list SHA,
-then commit and push this increment to `origin/s1-words`. Do not start Bangla,
-change structure/styles, or touch build/generated files.
+Continue the “How we work” increment in `site/index.html` only. Replace the
+remaining illustrative workflow details with truthful process descriptions;
+remove medical-data and free-trial statements. Update this file and
+`REMOVED_CLAIMS.md`, verify the ordered class-list SHA, then commit and push
+this increment to `origin/s1-words`. Do not start Bangla, change
+structure/styles, or touch build/generated files.
 
 ## Exact commands for the next session
 
