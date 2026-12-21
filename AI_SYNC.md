@@ -4,11 +4,11 @@ Last updated: 2026-12-21
 
 ## Current stage
 
-**Stage S0, Step 1 — read-only audit: complete. STOP here.** D1–D4 responses
-have been received; D5–D6 are deferred. S1 remains unstarted. The local Git
-baseline is committed and tagged; `main` and `s0-baseline` were pushed to
-`origin` after the user's instruction. No build, source edit, move, formatting,
-or deletion was performed for this Git setup task.
+**Stage S1 — English copy only.** The hero increment is complete in
+`site/index.html`; no layout, style, element, class, or Bangla copy changed.
+Continue with “What we help,” then how we work, calculator, contact/modal,
+footer, and metadata. Commit and push each increment on `s1-words` only.
+Decisions D1–D4 are set; D5–D6 remain deferred.
 
 ## Authority and audit report
 
@@ -29,7 +29,7 @@ or deletion was performed for this Git setup task.
   `16d3ab70b4cbb2bd9229698090ad19a3c9b38bae3e4d9f304c43c11cc2a97c56`.
   It exactly matches the untouched founder download in Downloads.
 - Working copy: `site/index.html`, SHA-256
-  `d5bf7bf84b832dc616ef62f6d793bce7d3f0879fbb5598dad0328bae230efae4`.
+  `1a29759631c25c1aafb56ca3b2b08f42c3632caccad50656a9cafb023b60ca81`.
 - Ordered class attributes: 273 in each file and identical; newline-joined list
   SHA-256
   `814cb2de16ee74d5ec03bc6c5cb586a853552c9e910fc5d665fc82c83b2f82c3`.
@@ -37,6 +37,27 @@ or deletion was performed for this Git setup task.
 - Do not confuse the previous text adaptation with S0: the existing adapted
   copy is unchanged during this audit. Its text-masked screenshot comparison
   failed the 0.5% target (observed range 33.6763%–50.0036%).
+
+## Stage S1 progress
+
+- Branch: `s1-words`, based on pushed `main`; push only `s1-words`, never force.
+- Hero: supporting sentence now matches D2; unsupported data-handling phrases
+  in the hero have been removed; visible domain text is now `health.zunahr.com`.
+- Screenshot diagnosis: with reduced motion, fonts loaded, scroll reset,
+  scrollbar hidden, and the dot-wave pinned, normal recaptures differed by
+  0.878510% at 390px and 0% at 1280px. A comparison-only style that also hides
+  the hero aura, dot-wave, and film grain reduced the repeated-capture floor to
+  0.248406% at 390px and 0% at 1280px. Captures report `fontStatus=loaded`,
+  widths/client widths 390/390 and 1280/1280, and `scrollY=0`. Use this same
+  comparison-only style for baseline and after screenshots; it is not a source
+  change.
+- Baseline screenshots are in ignored `screenshots/s1/`, including
+  `original-static-390-a.png` and `original-static-1280-a.png`. Separate
+  full-design captures remain in `original-stable-*.png`.
+- English edits only; Bangla remains untouched until a later authorized stage.
+- User-visible contact still has the existing email link/required email form
+  field although D4 is WhatsApp only. These are structural and cannot be fixed
+  in this text-only scope; flag them rather than changing attributes/elements.
 
 ## Local Git baseline
 
@@ -84,19 +105,20 @@ or deletion was performed for this Git setup task.
 
 | ID | Response | Status/evidence |
 | --- | --- | --- |
-| D1 | `health.zunahr.com` | Decided. Existing source still uses `doctor.zunahr.com`; no migration performed. Git now exists locally; domain migration still awaits S1 authorization. |
-| D2 | Accept plan default hero copy | Decided. Existing supporting copy has not been changed. |
+| D1 | `health.zunahr.com` | Decided. Hero domain text changed; footer domain and metadata remain for later S1 increments. |
+| D2 | Exact headline/supporting copy provided by user | Decided. Hero supporting sentence changed in S1. |
 | D3 | Do not show a price | Decided. |
-| D4 | WhatsApp only | Decided. Existing UI has not been changed. |
+| D4 | WhatsApp only | Decided. The text-only scope cannot remove the existing email link or required email field; flag these structural issues. |
 | D5 | Defer; no verified roles, bios, or photos to provide yet | Deferred. Do not invent founder details. |
 | D6 | Not yet verified; defer | Deferred. Do not make or broaden data/legal claims. |
 
-## Next step — not started
+## Next step
 
-Do not start S1. The user explicitly prohibited it. D5–D6 remain deferred.
-The local S0 baseline is committed and tagged; domain migration still awaits
-S1 authorization. Wait for a new explicit instruction before changing source
-or build output.
+Continue the “What we help” increment in `site/index.html` only. Remove the
+unverified free-trial and data-handling claims, retain the four existing cards,
+update this file and `REMOVED_CLAIMS.md`, verify the ordered class-list SHA,
+then commit and push this increment to `origin/s1-words`. Do not start Bangla,
+change structure/styles, or touch build/generated files.
 
 ## Exact commands for the next session
 
@@ -105,7 +127,9 @@ cd /home/mashhud/Documents/Zunahr
 pdftotext -layout /home/mashhud/Downloads/ZUNAHR_HEALTH_SITE_PLAN_v3.md.pdf -
 sha256sum design/original/zunahr_doctors.original.html site/index.html
 git status --short --branch
+git log -3 --oneline --decorate
 ```
 
-Use `git status --short --branch` to confirm the tree is clean. Do not run a
-build or edit source while S1 is prohibited.
+The branch is `s1-words`. Edit only the current S1 text increment, update
+`AI_SYNC.md` and `REMOVED_CLAIMS.md`, run the text/class/hash checks, commit,
+then `git push origin s1-words`. Do not run performance work or start S2.

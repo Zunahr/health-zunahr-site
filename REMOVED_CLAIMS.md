@@ -21,3 +21,11 @@ the substance of the removed copy for review.
 | Footer and language | “Inc.”, Source attribution, compliance/certification marks, product names, uptime claims, and unsupported company identifiers. |
 
 No removed claim is endorsed by this audit record.
+
+## S1 English copy changes
+
+| Section | Removed or changed copy/claim | Replacement |
+| --- | --- | --- |
+| Hero | “We are a small team in Chattogram. We are learning how doctors manage patient serials and follow-up, and working with them on the one thing that costs the most time.” | D2 supporting sentence: “Zunahr helps doctors organize appointment requests, serial information and patient follow-up around the way their chamber already works.” |
+| Hero | “DATA CARE” / “Times and phones only” and the ticker claims “Appointment times only,” “Permission,” and “No data sold.” | Replaced with “WHO WE ARE” / “Three founders” and the neutral ticker “Serials · Follow-up · Chattogram”; no data-handling claim is made. |
+| Hero | Visible `zunahr.com` domain text | Changed to `health.zunahr.com` per D1. |
