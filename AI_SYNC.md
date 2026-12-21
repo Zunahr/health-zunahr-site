@@ -4,11 +4,12 @@ Last updated: 2026-12-21
 
 ## Current stage
 
-**Stage S1 — English copy only.** The English copy increments and the final
-wording fixes are complete in `site/index.html`; no layout, style, element,
-class, or Bangla copy changed. Text, claim, class-list, and protected-hash
-checks passed. Commit and push only `s1-words`; do not start S2. Decisions
-D1–D4 are set; D5–D6 remain deferred.
+**Stage S1 — English copy only: complete and pushed.** Final copy commit:
+`805687b16fe55d05ee31e73fab52c917043ac075` on `s1-words`. No layout, style,
+element, class, or Bangla copy changed. Text, claim, class-list, and
+protected-hash checks passed. The text-masked screenshot comparison remains
+unverified; do not claim a visual threshold pass. D1–D4 are set; D5–D6 remain
+deferred. Stop before S2.
 
 ## Authority and audit report
 
@@ -153,20 +154,19 @@ D1–D4 are set; D5–D6 remain deferred.
 
 ## Next step
 
-Commit and push the final copy/docs increment to `origin/s1-words`. The
-text-masked screenshot comparison remains unverified as noted above; do not
-claim a pass. Do not start Bangla or performance work, change structure/styles,
-or touch build/generated files.
+S1 text work is complete and pushed. Wait for the next instruction. The
+text-masked screenshot comparison remains unverified as noted above. Do not
+start Bangla or performance work, change structure/styles, or touch
+build/generated files.
 
 ## Exact commands for the next session
 
 ```sh
 cd /home/mashhud/Documents/Zunahr
-pdftotext -layout /home/mashhud/Downloads/ZUNAHR_HEALTH_SITE_PLAN_v3.md.pdf -
 sha256sum design/original/zunahr_doctors.original.html site/index.html
 git status --short --branch
 git log -3 --oneline --decorate
 ```
 
-The branch is `s1-words`. Finish the final S1 checks, then commit and push
-only this branch. Do not start performance work or S2.
+Expected copy commit is `805687b16fe55d05ee31e73fab52c917043ac075` on
+`s1-words`. Do not start S2 or performance work without further instruction.
