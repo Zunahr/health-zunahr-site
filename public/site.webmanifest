@@ -1,0 +1,9 @@
+{
+  "name": "Zunahr",
+  "short_name": "Zunahr",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBFBF9",
+  "theme_color": "#FBFBF9",
+  "icons": []
+}

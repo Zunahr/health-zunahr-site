@@ -1,0 +1,39 @@
+@layer reset, tokens, base, layout, components, utilities, overrides;
+
+@layer tokens {
+  :root {
+    --black: #000000;
+    --graphite: #161617;
+    --graphite-light: #202123;
+    --cyan: #008b9b;
+    --cyan-light: #70dce3;
+    --paper: #f5f5f7;
+    --text: #f5f5f7;
+    --text-muted: #c9c9ce;
+    --line: rgba(229, 228, 226, 0.18);
+    --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-bangla: "Anek Bangla", var(--font-sans);
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --body-size: 18px;
+    --body-leading: 1.6;
+    --content-width: 1160px;
+    --gutter: clamp(20px, 5vw, 72px);
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 40px;
+    --space-5: 64px;
+    --hero-fluid:
+      radial-gradient(ellipse 52% 48% at 52% 18%, rgba(0, 145, 165, .62), rgba(8, 76, 97, .28) 45%, transparent 72%),
+      radial-gradient(ellipse 46% 52% at 64% 48%, rgba(200, 75, 17, .38), rgba(138, 43, 12, .16) 48%, transparent 75%),
+      radial-gradient(ellipse 55% 48% at 84% 72%, rgba(0, 139, 155, .58), rgba(10, 62, 82, .25) 52%, transparent 78%),
+      radial-gradient(ellipse 48% 45% at 42% 84%, rgba(185, 52, 14, .35), rgba(92, 22, 8, .14) 50%, transparent 76%),
+      radial-gradient(ellipse 45% 55% at 15% 35%, rgba(0, 0, 0, .96), rgba(0, 0, 0, .85) 65%, transparent);
+    --ribbon-glow:
+      radial-gradient(ellipse 42% 22% at 52% 50%, rgba(0, 155, 175, .38), transparent 76%),
+      radial-gradient(ellipse 36% 24% at 67% 54%, rgba(210, 82, 22, .30), transparent 80%),
+      radial-gradient(ellipse 46% 20% at 38% 62%, rgba(8, 92, 114, .34), transparent 78%);
+  }
+}
+
+{{fonts.faceRules}}

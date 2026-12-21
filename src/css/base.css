@@ -1,0 +1,89 @@
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    min-width: 280px;
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    background: var(--black);
+  }
+  body, h1, h2, h3, p, ol, ul, dl, dd { margin: 0; }
+  img { display: block; max-width: 100%; }
+  button, input, textarea { font: inherit; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+}
+
+@layer base {
+  body {
+    min-width: 280px;
+    overflow-x: hidden;
+    background: var(--black);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: var(--body-size);
+    line-height: var(--body-leading);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 { font-weight: 800; letter-spacing: -.045em; line-height: 1.12; }
+  h1 { font-size: clamp(42px, 7vw, 76px); }
+  h2 { font-size: clamp(32px, 4.4vw, 52px); }
+  h3 { font-size: clamp(21px, 2.2vw, 26px); }
+  p { max-width: 68ch; }
+  a { color: var(--cyan-light); text-underline-offset: .2em; }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--cyan-light);
+    outline-offset: 4px;
+  }
+  ::selection { background: var(--cyan); color: var(--paper); }
+}
+
+@layer layout {
+  main { display: block; }
+  .content-section, .hero__inner, .site-header__inner, .site-footer__inner {
+    width: min(var(--content-width), calc(100% - var(--gutter) * 2));
+    margin-inline: auto;
+  }
+  .content-section { position: relative; }
+}
+
+@layer utilities {
+  .eyebrow, .section-number, .calculator__examples, .calculator__unit {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: .04em;
+  }
+  .text--tabular { font-variant-numeric: tabular-nums; }
+}
+
+@layer overrides {
+  html[lang="bn"] body {
+    font-family: var(--font-bangla);
+    font-size: 19px;
+    line-height: 1.75;
+  }
+  html[lang="bn"] h1, html[lang="bn"] h2, html[lang="bn"] h3 {
+    letter-spacing: 0;
+    line-height: 1.35;
+  }
+  html[lang="bn"] .eyebrow,
+  html[lang="bn"] .section-number,
+  html[lang="bn"] .calculator__examples,
+  html[lang="bn"] .calculator__unit { font-family: var(--font-bangla); }
+  html[lang="bn"] .range-control output,
+  html[lang="bn"] .calculator__calculation,
+  html[lang="bn"] .hero-steps span { font-family: var(--font-bangla); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: .01ms !important;
+    }
+  }
+  @media print {
+    .site-header, .button, .contact-modal { display: none !important; }
+    body, .content-section, .hero, .site-footer { color: #000; background: #fff; }
+  }
+}

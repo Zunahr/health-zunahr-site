@@ -1,0 +1,25 @@
+@layer components {
+  .who-section {
+    width: min(var(--content-width), calc(100% - var(--gutter) * 2));
+    margin-inline: auto;
+    padding-block: 88px;
+  }
+  .who-section h2 { margin-bottom: 28px; }
+  .who-section__people {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .who-person {
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--graphite);
+  }
+  .who-person h3 { font-size: 20px; letter-spacing: -.02em; }
+  .who-person p { margin-top: 8px; color: var(--text-muted); }
+  @media (max-width: 680px) {
+    .who-section { padding-block: 68px; }
+    .who-section__people { grid-template-columns: 1fr; }
+  }
+}

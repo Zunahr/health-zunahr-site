@@ -1,0 +1,13 @@
+<section class="content-section contact-section" id="contact" aria-labelledby="contact-title">
+  <div class="section-heading">
+    <p class="section-number">{{contact.number}}</p>
+    <h2 id="contact-title">{{contact.title}}</h2>
+  </div>
+  <button class="button button--primary" type="button" data-open-modal>{{contact.cta}}</button>
+  <dl class="contact-details">
+    <div><dt>{{contact.phoneLabel}}</dt><dd>{{site.phone}}</dd></div>
+    <div><dt>{{contact.whatsappLabel}}</dt><dd>{{site.whatsapp}}</dd></div>
+    <div><dt>{{contact.emailLabel}}</dt><dd>{{site.email}}</dd></div>
+    {{contact.registrationLine}}
+  </dl>
+</section>

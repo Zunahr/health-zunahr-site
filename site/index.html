@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zunahr | Patient serials and follow-up</title>
+  <meta name="description" content="A small team in Chattogram, learning how doctors manage patient serials and follow-up and working with them on one time-consuming task." />
+
+  <!-- Google Fonts: Plus Jakarta Sans (Geometric Display) & JetBrains Mono (Technical Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Anek+Bangla:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            /* Apple-style monochrome range, jet black -> snow white */
+            jet: '#000000',        // pure black
+            onyx: '#000000',       // jet black (page base)
+            carbon: '#161617',     // apple.com dark section
+            graphite: '#1D1D1F',   // apple text black
+            charcoal: '#272729',
+            spaceblack: '#2E2C2E', // MacBook / iPhone Space Black
+            iron: '#424245',
+            slateblue: '#6E6E73',  // apple secondary grey
+            spacegray: '#7D7E80',
+            ash: '#86868B',        // apple tertiary / ash
+            ashlight: '#A1A1A6',
+            fog: '#D2D2D7',
+            silver: '#E3E3E5',     // Apple Silver
+            cloud: '#E8E8ED',
+            alabaster: '#F5F5F7',  // apple light grey
+            snow: '#FBFBFD',
+            moss: '#424245',
+            sage: '#86868B',
+            mist: '#D2D2D7',
+            cyanfluid: '#008B9B',
+            deepteal: '#084C61',
+            burntamber: '#C84B11',
+            solargold: '#F2B705',
+            deepviolet: '#5B2C6F',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --jet: #000000;
+      --onyx: #000000;
+      --carbon: #161617;
+      --graphite: #1D1D1F;
+      --charcoal: #272729;
+      --iron: #424245;
+      --blue-slate: #6E6E73;
+      --ash: #86868B;
+      --ash-light: #A1A1A6;
+      --fog: #D2D2D7;
+      --cloud: #E8E8ED;
+      --alabaster: #F5F5F7;
+      --snow: #FBFBFD;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--onyx);
+      color: var(--alabaster);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Tactile SVG Film Grain Overlay matching Reference Images 1, 3 & 4 */
+    .film-grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.18'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+      pointer-events: none;
+    }
+
+    /* Reference Image 1: Cyan-Teal & Burnt Amber Fluid S-Curve Mesh on Onyx */
+    .hero-fluid-canvas {
+      background:
+        radial-gradient(ellipse 52% 48% at 52% 18%, rgba(0, 145, 165, 0.78) 0%, rgba(8, 76, 97, 0.35) 45%, transparent 72%),
+        radial-gradient(ellipse 46% 52% at 64% 48%, rgba(200, 75, 17, 0.72) 0%, rgba(138, 43, 12, 0.25) 48%, transparent 75%),
+        radial-gradient(ellipse 55% 48% at 84% 72%, rgba(0, 139, 155, 0.82) 0%, rgba(10, 62, 82, 0.35) 52%, transparent 78%),
+        radial-gradient(ellipse 48% 45% at 42% 84%, rgba(185, 52, 14, 0.75) 0%, rgba(92, 22, 8, 0.3) 50%, transparent 76%),
+        radial-gradient(ellipse 45% 55% at 15% 35%, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.85) 65%, transparent 100%),
+        #000000;
+    }
+
+    /* Fluid organic wave sweep simulating Image 1's liquid fold */
+    .liquid-ribbon-glow {
+      background: conic-gradient(
+        from 215deg at 54% 48%,
+        rgba(10, 10, 10, 0.9) 0deg,
+        rgba(0, 155, 175, 0.65) 75deg,
+        rgba(210, 82, 22, 0.65) 145deg,
+        rgba(10, 10, 10, 0.92) 225deg,
+        rgba(8, 92, 114, 0.6) 300deg,
+        rgba(10, 10, 10, 0.9) 360deg
+      );
+      filter: blur(58px);
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Reference Image 3: Moss & Stone Smoke Soft Diffused Surface */
+    .moss-smoke-surface {
+      background:
+        radial-gradient(ellipse 65% 55% at 18% 22%, rgba(251, 251, 253, 0.95) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 65% at 82% 28%, rgba(245, 245, 247, 0.9) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 70% at 48% 58%, rgba(161, 161, 166, 0.55) 0%, transparent 68%),
+        radial-gradient(ellipse 50% 60% at 24% 85%, rgba(110, 110, 115, 0.5) 0%, transparent 70%),
+        radial-gradient(ellipse 55% 50% at 88% 82%, rgba(134, 134, 139, 0.35) 0%, transparent 70%),
+        #D2D2D7;
+    }
+
+    /* Monochrome footer surface (replaces the old thermal colour field) */
+    .mono-footer-surface {
+      background:
+        radial-gradient(ellipse 60% 70% at 90% 10%, rgba(134, 134, 139, 0.55) 0%, transparent 70%),
+        radial-gradient(ellipse 55% 65% at 8% 90%, rgba(66, 66, 69, 0.65) 0%, transparent 72%),
+        radial-gradient(ellipse 50% 55% at 55% 50%, rgba(29, 29, 31, 0.9) 0%, transparent 85%),
+        #000000;
+    }
+
+    /* Reference Image 4: Voyager Thermal Heat-Map Gradient (Violet -> Onyx -> Crimson -> Solar Gold) */
+    .thermal-heatmap-surface {
+      background:
+        radial-gradient(ellipse 58% 68% at 92% 18%, rgba(243, 196, 48, 0.94) 0%, rgba(232, 132, 24, 0.62) 38%, transparent 72%),
+        radial-gradient(ellipse 52% 62% at 76% 68%, rgba(196, 52, 18, 0.88) 0%, rgba(132, 24, 14, 0.45) 48%, transparent 76%),
+        radial-gradient(ellipse 46% 58% at 8% 88%, rgba(114, 56, 158, 0.85) 0%, rgba(68, 28, 98, 0.42) 45%, transparent 74%),
+        radial-gradient(ellipse 42% 45% at 18% 62%, rgba(226, 118, 54, 0.52) 0%, transparent 68%),
+        radial-gradient(ellipse 55% 55% at 48% 48%, rgba(14, 12, 12, 0.94) 0%, rgba(10, 10, 10, 0.7) 60%, transparent 88%),
+        #0A0A0A;
+    }
+
+    /* Custom Range Slider Styling */
+    input[type="range"].zunahr-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(134, 134, 139, 0.35);
+      outline: none;
+    }
+
+    input[type="range"].zunahr-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #E5E4E2;
+      border: 3px solid #008B9B;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(0, 139, 155, 0.65);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="range"].zunahr-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      box-shadow: 0 0 22px rgba(0, 139, 155, 0.9);
+    }
+
+    input[type="range"].zunahr-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #E5E4E2;
+      border: 3px solid #008B9B;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(0, 139, 155, 0.65);
+    }
+
+    /* Subtle editorial grid hairlines inspired by Image 1 */
+    .editorial-hairline-x {
+      border-top: 1px solid rgba(229, 228, 226, 0.12);
+    }
+
+    .editorial-hairline-dark {
+      border-top: 1px solid rgba(10, 10, 10, 0.12);
+    }
+
+    /* Seamless sculpted liquid-chrome Z logo badge on dark and light surfaces */
+    .chrome-logo-plate {
+      background: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #E5E4E2 100%);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .chrome-logo-img {
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    /* Transparent chrome silver twin-chevron Z logo mark (zero box/plate background) */
+    .chrome-z-mark {
+      display: inline-block;
+      background: transparent;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 10px rgba(229, 228, 226, 0.22));
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
+    }
+
+    .group:hover .chrome-z-mark,
+    .chrome-z-mark:hover {
+      transform: translateY(-1px) scale(1.04);
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 14px rgba(255, 255, 255, 0.34));
+    }
+
+    /* Modal transition */
+    .modal-backdrop {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    @keyframes pulseSlow {
+      0%, 100% { opacity: 0.75; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.04); }
+    }
+
+    .animate-aura {
+      animation: pulseSlow 9s ease-in-out infinite;
+    }
+
+    /* HD refinement: preserve the original palette and gradient construction,
+       while reducing excess blur and visual haze. */
+    .liquid-ribbon-glow {
+      filter: blur(20px);
+    }
+
+    [class~="blur-[130px]"] {
+      filter: blur(76px) !important;
+    }
+
+    [class~="backdrop-blur-xl"] {
+      -webkit-backdrop-filter: blur(7px) !important;
+      backdrop-filter: blur(7px) !important;
+    }
+
+    [class~="backdrop-blur-md"] {
+      -webkit-backdrop-filter: blur(5px) !important;
+      backdrop-filter: blur(5px) !important;
+    }
+
+    .modal-backdrop {
+      -webkit-backdrop-filter: blur(7px);
+      backdrop-filter: blur(7px);
+    }
+
+    .chrome-z-mark {
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.38)) drop-shadow(0 0 5px rgba(229, 228, 226, 0.16));
+    }
+
+    .group:hover .chrome-z-mark,
+    .chrome-z-mark:hover {
+      filter: drop-shadow(0 7px 12px rgba(0, 0, 0, 0.46)) drop-shadow(0 0 8px rgba(255, 255, 255, 0.24));
+    }
+
+    /* Flowing dot-wave surface (hero) — sits on top of the original gradient */
+
+    /* ===== Language switch ===== */
+    .lang-switch { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(245,245,247,.08); border: 1px solid rgba(245,245,247,.18); }
+    .lang-switch button { font-family: 'Plus Jakarta Sans','Anek Bangla',sans-serif; font-size: 12px; font-weight: 600; line-height: 1; padding: 7px 11px; border-radius: 999px; color: rgba(245,245,247,.72); cursor: pointer; transition: background .2s ease, color .2s ease; }
+    .lang-switch button[data-lang="bn"] { font-family: 'Anek Bangla','Plus Jakarta Sans',sans-serif; font-size: 13px; padding: 6px 11px 7px; }
+    .lang-switch button[aria-pressed="true"] { background: #F5F5F7; color: #000; }
+    .lang-switch button:not([aria-pressed="true"]):hover { color: #fff; }
+    .lang-switch button:focus-visible { outline: 2px solid #F5F5F7; outline-offset: 2px; }
+
+    /* ===== Bangla typography: Anek Bangla for Bengali glyphs, Latin stays Plus Jakarta / JetBrains ===== */
+    html[lang="bn"] body,
+    html[lang="bn"] .font-sans { font-family: 'Plus Jakarta Sans','Anek Bangla',system-ui,sans-serif; }
+    html[lang="bn"] .font-mono { font-family: 'JetBrains Mono','Anek Bangla',monospace; }
+    html[lang="bn"] .bn-text,
+    html[lang="bn"] .workflow-tab,
+    html[lang="bn"] #workflowTitle, html[lang="bn"] #workflowBadge,
+    html[lang="bn"] #workflowStepsContainer *,
+    html[lang="bn"] #visitsValue, html[lang="bn"] #visitValueDisplay, html[lang="bn"] #adminValueDisplay,
+    html[lang="bn"] #annualGrowthOutput, html[lang="bn"] #monthlyLiftOutput, html[lang="bn"] #hoursSavedOutput {
+      letter-spacing: 0 !important; text-transform: none !important; font-feature-settings: normal;
+    }
+    html[lang="bn"] .workflow-tab { padding-left: .8rem; padding-right: .8rem; white-space: nowrap; font-size: 13px; }
+    html[lang="bn"] .font-mono.bn-text, html[lang="bn"] .font-mono .bn-text { font-family: 'Anek Bangla','JetBrains Mono',sans-serif; }
+    html[lang="bn"] h1.bn-text { line-height: 1.32 !important; font-weight: 700; }
+    html[lang="bn"] h2.bn-text { line-height: 1.3 !important; }
+    html[lang="bn"] h3.bn-text, html[lang="bn"] h4.bn-text { line-height: 1.38 !important; }
+    html[lang="bn"] p.bn-text, html[lang="bn"] #workflowStepsContainer p { line-height: 1.85 !important; }
+    html[lang="bn"] .bn-text { line-height: 1.6; }
+    html[lang="bn"] #workflowStepsContainer h4 { line-height: 1.45 !important; }
+    html[lang="bn"] .text-\[10px\].bn-text, html[lang="bn"] .text-\[11px\].bn-text { font-size: 12px; }
+
+    /* ===== One continuous surface: the hero gradient + dot wave sit behind every section ===== */
+    #pageBg { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #000; pointer-events: none; }
+    #flowField {
+      position: absolute; left: 0; right: 0; top: 0; height: 400vh; will-change: transform;
+      background:
+        radial-gradient(ellipse 52vw 48vh at 52% 18vh, rgba(0,145,165,.78) 0%, rgba(8,76,97,.35) 45%, transparent 72%),
+        radial-gradient(ellipse 46vw 52vh at 64% 48vh, rgba(200,75,17,.72) 0%, rgba(138,43,12,.25) 48%, transparent 75%),
+        radial-gradient(ellipse 55vw 48vh at 84% 72vh, rgba(0,139,155,.82) 0%, rgba(10,62,82,.35) 52%, transparent 78%),
+        radial-gradient(ellipse 48vw 45vh at 42% 84vh, rgba(185,52,14,.75) 0%, rgba(92,22,8,.3) 50%, transparent 76%),
+        radial-gradient(ellipse 45vw 55vh at 15% 35vh, rgba(0,0,0,.96) 0%, rgba(0,0,0,.85) 65%, transparent 100%),
+        radial-gradient(ellipse 50vw 45vh at 78% 135vh, rgba(0,139,155,.66) 0%, rgba(8,76,97,.28) 48%, transparent 74%),
+        radial-gradient(ellipse 46vw 50vh at 18% 175vh, rgba(200,75,17,.62) 0%, rgba(138,43,12,.24) 48%, transparent 75%),
+        radial-gradient(ellipse 52vw 46vh at 70% 215vh, rgba(0,145,165,.66) 0%, rgba(8,76,97,.28) 48%, transparent 74%),
+        radial-gradient(ellipse 48vw 48vh at 25% 255vh, rgba(185,52,14,.64) 0%, rgba(92,22,8,.26) 50%, transparent 76%),
+        radial-gradient(ellipse 54vw 46vh at 80% 295vh, rgba(200,75,17,.6) 0%, rgba(138,43,12,.22) 48%, transparent 75%),
+        radial-gradient(ellipse 50vw 48vh at 30% 335vh, rgba(0,139,155,.64) 0%, rgba(10,62,82,.28) 52%, transparent 78%),
+        radial-gradient(ellipse 56vw 48vh at 62% 375vh, rgba(185,52,14,.6) 0%, rgba(92,22,8,.26) 50%, transparent 76%),
+        #000;
+    }
+    #heroDotWave { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; opacity: .8; }
+
+    /* ===== Legibility pass: small text must stay readable on the moving background ===== */
+    html body .text-alabaster\/40, html body .text-alabaster\/45 { color: rgba(245,245,247,.64); }
+    html body .text-alabaster\/50 { color: rgba(245,245,247,.68); }
+    html body .text-alabaster\/55 { color: rgba(245,245,247,.76); }
+    html body .text-alabaster\/60 { color: rgba(245,245,247,.8); }
+    html body .text-alabaster\/65 { color: rgba(245,245,247,.84); }
+    html body .text-alabaster\/70 { color: rgba(245,245,247,.88); }
+    html body .text-alabaster\/75 { color: rgba(245,245,247,.9); }
+    html body .text-alabaster\/80 { color: rgba(245,245,247,.92); }
+    html body .text-\[10px\], html body .text-\[11px\] { font-size: 12px; }
+    #top, #modules, #workflow-engine, #architecture, #contact { text-shadow: 0 1px 14px rgba(0,0,0,.55), 0 0 2px rgba(0,0,0,.45); }
+    .bg-alabaster, .bg-alabaster *, .bg-cyanfluid, .bg-cyanfluid * { text-shadow: none; }
+    .scrim { position: relative; isolation: isolate; }
+    .scrim::before { content: ""; position: absolute; inset: -28px -36px; z-index: -1; pointer-events: none;
+      background: radial-gradient(ellipse at center, rgba(0,0,0,.55) 0%, rgba(0,0,0,.36) 50%, transparent 76%); }
+    #heroDotWave { opacity: .7; }
+  </style>
+</head>
+<body class="bg-onyx text-alabaster selection:bg-cyanfluid selection:text-white">
+  <div id="pageBg" aria-hidden="true">
+    <div id="flowField"></div>
+    <div id="heroAura" class="absolute inset-0 liquid-ribbon-glow opacity-60 animate-aura pointer-events-none"></div>
+    <canvas id="heroDotWave"></canvas>
+    <div class="absolute inset-0 film-grain opacity-60"></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING GLASSMORPHIC NAVIGATION BAR                                  -->
+  <!-- ===================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-40 px-4 sm:px-8 pt-4">
+    <nav aria-label="Primary Navigation" class="max-w-7xl mx-auto rounded-2xl bg-onyx/75 backdrop-blur-xl border border-alabaster/15 px-4 sm:px-6 py-3 flex items-center justify-between shadow-2xl">
+      <!-- Brand Mark with Transparent Chrome Twin-Chevron Z Logo -->
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+        <img class="chrome-z-mark w-8 h-8 sm:w-9 sm:h-9 shrink-0" src="../assets/img/mark/zunahr-mark.webp" alt="Zunahr mark" style="object-fit: contain;" />
+        <span class="text-xl sm:text-2xl font-extrabold tracking-tighter text-alabaster group-hover:text-white transition">ZUNAHR</span>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-7 text-xs font-mono uppercase tracking-widest text-alabaster/75">
+        <a href="#modules" class="hover:text-alabaster transition py-1">What we do</a>
+        <a href="#workflow-engine" class="hover:text-alabaster transition py-1">How we work</a>
+        <a href="#roi-simulator" class="hover:text-alabaster transition py-1">No-shows</a>
+        <a href="#architecture" class="hover:text-alabaster transition py-1">Who we are</a>
+      </div>
+
+      <!-- Status Pill & Primary Action -->
+      <div class="flex items-center gap-3">
+        <div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-slateblue/20 border border-slateblue/40 text-[11px] font-mono tracking-wider text-alabaster/85">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>CHATTOGRAM, BD</span>
+        </div>
+
+        <div id="langSwitch" class="lang-switch" role="group" aria-label="Language / ভাষা">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="bn" aria-pressed="false">বাংলা</button>
+        </div>
+
+        <button type="button" onclick="openAuditModal()" class="hidden sm:inline-block px-4 sm:px-5 py-2.5 rounded-xl bg-alabaster text-onyx font-semibold text-xs sm:text-sm tracking-tight hover:bg-white transition shadow-lg cursor-pointer">
+          Contact
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button type="button" id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-xl border border-alabaster/20 text-alabaster hover:bg-alabaster/10">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden max-w-7xl mx-auto mt-2 rounded-2xl bg-onyx/95 backdrop-blur-xl border border-alabaster/15 p-5 shadow-2xl">
+      <div class="flex flex-col gap-3 font-mono text-xs uppercase tracking-widest text-alabaster/85">
+        <a href="#modules" onclick="closeMobileMenu()" class="py-2 px-3 rounded-lg hover:bg-alabaster/10">01 // What we do</a>
+        <a href="#workflow-engine" onclick="closeMobileMenu()" class="py-2 px-3 rounded-lg hover:bg-alabaster/10">02 // How we work</a>
+        <a href="#roi-simulator" onclick="closeMobileMenu()" class="py-2 px-3 rounded-lg hover:bg-alabaster/10">03 // No-shows</a>
+        <a href="#architecture" onclick="closeMobileMenu()" class="py-2 px-3 rounded-lg hover:bg-alabaster/10">04 // Who we are</a>
+        <button type="button" onclick="closeMobileMenu(); openAuditModal()" class="sm:hidden text-left py-2 px-3 rounded-lg bg-alabaster text-onyx font-semibold normal-case tracking-normal">Contact</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 1: HERO (ONYX #0A0A0A + CYAN/AMBER FLUID AURA + SWISS GRID)   -->
+  <!-- ===================================================================== -->
+  <section id="top" class="relative min-h-screen flex flex-col justify-between pt-24 pb-8 px-4 sm:px-8 overflow-hidden">
+    <!-- Interactive Fluid Aura Layer -->
+    <!-- Film Grain Texture Overlay -->
+    <div class="absolute inset-0 film-grain opacity-75"></div>
+
+    <!-- Top 3-Column Swiss Micro-Telemetry Header (Inspired by Image 1) -->
+    <div class="relative z-10 max-w-7xl w-full mx-auto pt-4 sm:pt-6">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 px-5 py-3.5 rounded-2xl bg-onyx/45 backdrop-blur-md border border-alabaster/10 text-[10px] sm:text-xs font-mono uppercase tracking-[0.16em] text-alabaster/75 leading-relaxed">
+        <div>
+          <span class="block text-alabaster font-medium">A SMALL TEAM IN CHATTOGRAM</span>
+          <span class="text-alabaster/55">Serials, made simple</span>
+        </div>
+        <div class="hidden sm:block text-center">
+          <span class="block text-alabaster font-medium">FIRST WE LISTEN</span>
+          <span class="text-alabaster/55">Listen. Pick one fix.</span>
+        </div>
+        <div class="text-right">
+          <span class="block text-alabaster font-medium">DATA CARE</span>
+          <span class="text-alabaster/55">Times and phones only</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Middle Editorial Mission Block & Interactive CTA (Inspired by Images 1 & 4) -->
+    <div class="relative z-10 max-w-7xl w-full mx-auto my-auto py-12 sm:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <!-- Left/Center Mission Statement with Exact Chrome Z Emblem -->
+        <div class="lg:col-span-7 space-y-6 scrim">
+          <div class="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-onyx/60 border border-alabaster/20 backdrop-blur-md">
+            <span class="font-mono text-[11px] uppercase tracking-widest text-cyanfluid font-semibold">SMALL TEAM</span>
+            <span class="text-alabaster/30">|</span>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-alabaster/80">Based in Chattogram, Bangladesh</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight leading-[1.08] text-alabaster">
+            Patient serials and follow-up, made simple.
+          </h1>
+
+          <div class="flex items-start gap-4 sm:gap-5 max-w-2xl pt-1">
+            <!-- Transparent Chrome Silver Twin-Chevron Z Emblem -->
+            <img class="chrome-z-mark w-11 h-11 sm:w-13 sm:h-13 shrink-0 mt-0.5" src="../assets/img/mark/zunahr-mark.webp" alt="Zunahr mark" style="object-fit: contain;" />
+            <p class="text-sm sm:text-base text-alabaster/85 leading-relaxed font-normal">
+              We are a small team in Chattogram. We are learning how doctors manage patient serials and follow-up, and working with them on the one thing that costs the most time.
+            </p>
+          </div>
+
+          <!-- Directional Arrow Links & Primary Buttons (Inspired by Image 4) -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <button type="button" onclick="openAuditModal()" class="px-6 py-3.5 rounded-xl bg-alabaster text-onyx font-bold text-sm tracking-tight hover:bg-white transition shadow-xl flex items-center gap-2.5 cursor-pointer">
+              <span>Talk to us on WhatsApp</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <a href="#roi-simulator" class="px-5 py-3.5 rounded-xl bg-onyx/65 hover:bg-onyx/90 border border-alabaster/25 text-alabaster font-mono text-xs uppercase tracking-wider transition flex items-center gap-2">
+              <span>→ Missed appointments cost?</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Live Practice Telemetry Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-onyx/75 backdrop-blur-xl border border-alabaster/15 p-5 sm:p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-alabaster/10 pb-3">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-alabaster/65">FREE FIRST CONVERSATION</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-cyanfluid/20 border border-cyanfluid/40 text-cyan-300 font-mono text-[10px]">CHATTOGRAM</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="rounded-xl bg-alabaster/[0.04] border border-alabaster/10 p-3.5">
+                <span class="block font-mono text-[10px] uppercase tracking-wider text-alabaster/55">15-MINUTE CONVERSATION</span>
+                <span class="text-2xl sm:text-3xl font-bold text-alabaster mt-1 block">15<span class="text-sm font-mono text-cyan-300 ml-1"> min</span></span>
+                <span class="text-[11px] text-emerald-400 font-mono mt-1 block">Free conversation</span>
+              </div>
+              <div class="rounded-xl bg-alabaster/[0.04] border border-alabaster/10 p-3.5">
+                <span class="block font-mono text-[10px] uppercase tracking-wider text-alabaster/55">FOUNDERS</span>
+                <span class="text-2xl sm:text-3xl font-bold text-alabaster mt-1 block">3<span class="text-sm font-mono text-amber-400 ml-0.5"></span></span>
+                <span class="text-[11px] text-alabaster/65 font-mono mt-1 block">A small team in Chattogram</span>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-slateblue/15 border border-slateblue/30 p-3.5 flex items-center justify-between">
+              <div>
+                <span class="block font-mono text-[10px] uppercase tracking-wider text-alabaster/60">1</span>
+                <span class="text-sm font-semibold text-alabaster">CITY: CHATTOGRAM</span>
+              </div>
+              <span class="font-mono text-xs text-alabaster/80 bg-onyx/60 px-2.5 py-1 rounded-lg border border-alabaster/15">Z</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Monumental Display Wordmark + Bottom Pill Telemetry Bar (Inspired by Image 1 & Image 4) -->
+    <div class="relative z-10 max-w-7xl w-full mx-auto pt-4">
+      <!-- Subtle horizontal baseline rules behind display letters -->
+      <div class="relative editorial-hairline-x pt-2">
+        <div aria-hidden="true" class="select-none font-extrabold uppercase tracking-[-0.045em] text-alabaster leading-[0.84] text-[18.2vw] xl:text-[13.5rem] text-center sm:text-left">
+          ZUNAHR
+        </div>
+      </div>
+
+      <!-- Bottom Telemetry Pill Frame (Inspired by Image 4's Source Coordinate Pill) -->
+      <div class="mt-4 sm:mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-alabaster/15 scrim">
+        <span class="font-mono text-xs text-alabaster/75 tracking-widest">zunahr.com</span>
+
+        <div class="px-5 py-2 rounded-full border border-alabaster/30 bg-onyx/50 backdrop-blur-md flex flex-wrap items-center justify-center gap-4 sm:gap-8 font-mono text-[11px] text-alabaster/85 tracking-wider">
+          <span>Appointment times only</span>
+          <span class="hidden sm:inline text-alabaster/35">•</span>
+          <span>Permission</span>
+          <span class="hidden sm:inline text-alabaster/35">•</span>
+          <span>No data sold</span>
+        </div>
+
+        <span class="font-mono text-lg sm:text-xl font-semibold text-alabaster tracking-tight">Z</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 2: SHEER SILK ARCHITECTURE & CORE MODULES                     -->
+  <!-- Synthesizing Image 2 (Sheer Black Silk Ribbons on Alabaster Grey) &   -->
+  <!-- Image 5 (Alabaster Grey #E5E4E2 + Blue Slate #536878 + Onyx #0A0A0A)  -->
+  <!-- ===================================================================== -->
+  <section id="modules" class="relative text-alabaster py-20 sm:py-28 px-4 sm:px-8 overflow-hidden">
+
+    <div class="relative z-10 max-w-7xl mx-auto">
+      <!-- Section Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b border-alabaster/15 scrim">
+        <div class="space-y-3 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-alabaster/[0.06] border border-alabaster/15 font-mono text-[11px] uppercase tracking-widest text-cyan-300 font-semibold">
+            <span>01 // WHAT WE DO</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-alabaster leading-[1.08]">
+            We listen, find one task, and fix it with you.
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-alabaster/85 max-w-md leading-relaxed font-medium">
+          We start by listening to how your chamber handles patient serials and where follow-up takes most effort.
+        </p>
+      </div>
+
+      <!-- Four service blocks -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mt-12">
+        <!-- Module 01 -->
+        <article class="group rounded-3xl bg-onyx/55 backdrop-blur-xl border border-alabaster/15 p-7 sm:p-9 shadow-2xl hover:border-cyanfluid/60 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full bg-alabaster text-onyx">SERIALS</span>
+              <span class="font-mono text-xs text-alabaster/60">01 LISTEN</span>
+            </div>
+            <h3 class="text-2xl font-bold tracking-tight text-alabaster mb-3">
+              Patient serials, made simple
+            </h3>
+            <p class="text-sm sm:text-base text-alabaster/75 leading-relaxed mb-6">
+              We listen to how your chamber handles patient serials, where follow-up fits, and which task takes the most time. We ask what you have tried before discussing one small change together. No medical details are needed.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-alabaster/10 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-alabaster/60">
+            <span>Serials</span>
+            <span class="text-alabaster font-semibold">We listen first</span>
+          </div>
+        </article>
+
+        <!-- Module 02 -->
+        <article class="group rounded-3xl bg-onyx/55 backdrop-blur-xl border border-alabaster/15 p-7 sm:p-9 shadow-2xl hover:border-cyanfluid/60 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full bg-cyanfluid text-white">FOLLOW-UP</span>
+              <span class="font-mono text-xs text-alabaster/60">02 FIND</span>
+            </div>
+            <h3 class="text-2xl font-bold tracking-tight text-alabaster mb-3">
+              One follow-up task
+            </h3>
+            <p class="text-sm sm:text-base text-alabaster/75 leading-relaxed mb-6">
+              After listening to your current process, we work with you to identify the follow-up task that takes the most time. We talk through how it is handled today and whether one small change is worth trying.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-alabaster/10 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-alabaster/60">
+            <span>Follow-up</span>
+            <span class="text-alabaster font-semibold">One task</span>
+          </div>
+        </article>
+
+        <!-- Module 03 -->
+        <article class="group rounded-3xl bg-onyx/55 backdrop-blur-xl border border-alabaster/15 p-7 sm:p-9 shadow-2xl hover:border-cyanfluid/60 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full bg-alabaster text-onyx">ONE FIX</span>
+              <span class="font-mono text-xs text-alabaster/60">03 FIX</span>
+            </div>
+            <h3 class="text-2xl font-bold tracking-tight text-alabaster mb-3">
+              One fix, in writing
+            </h3>
+            <p class="text-sm sm:text-base text-alabaster/75 leading-relaxed mb-6">
+              We agree in writing on one small fix and a free trial period. The doctor and our team decide what the trial covers, what changes, and when to review whether it helped.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-alabaster/10 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-alabaster/60">
+            <span>Free trial</span>
+            <span class="text-alabaster font-semibold">Agreed in writing</span>
+          </div>
+        </article>
+
+        <!-- Module 04 -->
+        <article class="group rounded-3xl bg-onyx/55 backdrop-blur-xl border border-alabaster/15 p-7 sm:p-9 shadow-2xl hover:border-cyanfluid/60 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full bg-cyanfluid text-white">DATA</span>
+              <span class="font-mono text-xs text-alabaster/60">04 KEEP IT SAFE</span>
+            </div>
+            <h3 class="text-2xl font-bold tracking-tight text-alabaster mb-3">
+              Patient data, handled simply
+            </h3>
+            <p class="text-sm sm:text-base text-alabaster/75 leading-relaxed mb-6">
+              With the doctor’s written permission, we use only appointment times and phone numbers. We never request or use medical details, and we do not sell data. We agree what is needed before starting.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-alabaster/10 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-alabaster/60">
+            <span>Written permission</span>
+            <span class="text-alabaster font-semibold">No data sold</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 3: LIVE WORKFLOW ENGINE & INTERACTIVE PRACTICE ROI SIMULATOR  -->
+  <!-- Dark Onyx #0A0A0A + Blue Slate #536878 + Subtle Thermal Glow          -->
+  <!-- ===================================================================== -->
+  <section id="workflow-engine" class="relative text-alabaster py-20 sm:py-28 px-4 sm:px-8 overflow-hidden">
+
+    <div class="relative z-10 max-w-7xl mx-auto space-y-24">
+      <!-- PART A: Workflow illustration -->
+      <div>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 scrim">
+          <div class="space-y-3">
+            <span class="font-mono text-xs uppercase tracking-widest text-cyan-300">02 // HOW WE WORK</span>
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-alabaster">
+              A simple illustration of how we begin together.
+            </h2>
+          </div>
+
+          <!-- Workflow Scenario Switcher Tabs -->
+          <div role="tablist" aria-label="Patient follow-up" class="inline-flex flex-wrap gap-2 p-1.5 rounded-2xl bg-alabaster/[0.05] border border-alabaster/15">
+            <button type="button" role="tab" aria-selected="true" data-tab="intake" onclick="switchWorkflowTab('intake')" class="workflow-tab px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider bg-alabaster text-onyx font-semibold transition cursor-pointer">
+              Booking
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tab="backfill" onclick="switchWorkflowTab('backfill')" class="workflow-tab px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider text-alabaster/75 hover:text-alabaster transition cursor-pointer">
+              Missed visit
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tab="recall" onclick="switchWorkflowTab('recall')" class="workflow-tab px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider text-alabaster/75 hover:text-alabaster transition cursor-pointer">
+              Follow-up
+            </button>
+          </div>
+        </div>
+
+        <!-- Console Card -->
+        <div class="rounded-3xl bg-onyx/55 backdrop-blur-xl border border-alabaster/15 p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-alabaster/10">
+            <div class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+              <span id="workflowTitle" class="font-mono text-xs sm:text-sm uppercase tracking-wider text-alabaster font-semibold">
+                A // BOOKING
+              </span>
+            </div>
+            <span id="workflowBadge" class="font-mono text-xs px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">
+              ILLUSTRATION ONLY
+            </span>
+          </div>
+
+          <div id="workflowStepsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-6">
+            <!-- Populated dynamically via JS for snappy interactive switching -->
+          </div>
+        </div>
+      </div>
+
+      <!-- PART B: Interactive Practice ROI & Time-Reclaimed Simulator -->
+      <div id="roi-simulator" class="scroll-mt-28">
+        <div class="rounded-3xl bg-onyx/55 backdrop-blur-xl border border-alabaster/15 p-6 sm:p-10 lg:p-12 shadow-2xl relative overflow-hidden">
+          <div class="absolute inset-0 film-grain opacity-40"></div>
+
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <!-- Left Sliders -->
+            <div class="lg:col-span-6 space-y-7">
+              <div class="space-y-2">
+                <span class="font-mono text-xs uppercase tracking-widest text-amber-400">03 // MISSED APPOINTMENTS</span>
+                <h3 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-alabaster">
+                  What do missed appointments cost you?
+                </h3>
+                <p class="text-sm text-alabaster/70">
+                  Example values, change them. This is arithmetic on your own numbers. It does not promise what we can recover.
+                </p>
+              </div>
+
+              <!-- Slider 1: Patients per week -->
+              <div class="space-y-2.5">
+                <div class="flex justify-between items-center font-mono text-xs">
+                  <label for="visitsSlider" class="uppercase tracking-wider text-alabaster/80">Patients per week</label>
+                  <span id="visitsValue" class="text-base font-bold text-cyan-300">85 / wk</span>
+                </div>
+                <input id="visitsSlider" type="range" min="20" max="250" step="5" value="85" class="zunahr-slider" />
+                <div class="flex justify-between text-[10px] font-mono text-alabaster/45">
+                  <span>20</span>
+                  <span>135</span>
+                  <span>250</span>
+                </div>
+              </div>
+
+              <!-- Slider 2: Average Visit / Procedure Value -->
+              <div class="space-y-2.5">
+                <div class="flex justify-between items-center font-mono text-xs">
+                  <label for="valueSlider" class="uppercase tracking-wider text-alabaster/80">Fee per visit (BDT)</label>
+                  <span id="visitValueDisplay" class="text-base font-bold text-cyan-300">1000</span>
+                </div>
+                <input id="valueSlider" type="range" min="500" max="2000" step="500" value="1000" class="zunahr-slider" />
+                <div class="flex justify-between text-[10px] font-mono text-alabaster/45">
+                  <span>500 BDT</span>
+                  <span>1,000 BDT</span>
+                  <span>2,000 BDT</span>
+                </div>
+              </div>
+
+              <!-- Slider 3: Current Weekly Admin Hours -->
+              <div class="space-y-2.5">
+                <div class="flex justify-between items-center font-mono text-xs">
+                  <label for="adminSlider" class="uppercase tracking-wider text-alabaster/80">Missed appointments per week</label>
+                  <span id="adminValueDisplay" class="text-base font-bold text-amber-300">5 / wk</span>
+                </div>
+                <input id="adminSlider" type="range" min="2" max="10" step="1" value="5" class="zunahr-slider" />
+                <div class="flex justify-between text-[10px] font-mono text-alabaster/45">
+                  <span>2</span>
+                  <span>5</span>
+                  <span>10</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Calculated Output Cards -->
+            <div class="lg:col-span-6 space-y-4">
+              <div class="rounded-2xl bg-onyx/60 backdrop-blur-md border border-cyanfluid/40 p-6 sm:p-7">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-cyan-300 block">MISSED VALUE / MONTH (BDT)</span>
+                <div id="annualGrowthOutput" class="text-4xl sm:text-5xl font-extrabold text-alabaster tracking-tight mt-2">
+                  21,500
+                </div>
+                <p class="text-xs text-alabaster/65 mt-2 font-mono">
+                  At 4.3 weeks per month.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-alabaster/[0.05] border border-alabaster/15 p-5">
+                  <span class="font-mono text-[10px] uppercase tracking-widest text-alabaster/60 block">YEAR VALUE BDT</span>
+                  <div id="hoursSavedOutput" class="text-2xl sm:text-3xl font-bold text-alabaster mt-1.5">
+                    258,000<span class="text-xs font-mono text-amber-400 font-normal"> / yr</span>
+                  </div>
+                  <span id="weeksSavedOutput" class="text-[11px] text-alabaster/55 mt-1 block">Calculated from your values</span>
+                </div>
+
+                <div class="rounded-2xl bg-alabaster/[0.05] border border-alabaster/15 p-5">
+                  <span class="font-mono text-[10px] uppercase tracking-widest text-alabaster/60 block">MISSED / YEAR</span>
+                  <div id="monthlyLiftOutput" class="text-2xl sm:text-3xl font-bold text-emerald-400 mt-1.5">
+                    260<span class="text-xs font-mono text-alabaster/60 font-normal"> / yr</span>
+                  </div>
+                  <span class="text-[11px] text-alabaster/55 mt-1 block">Based on your values</span>
+                </div>
+              </div>
+
+              <button type="button" onclick="openAuditModal()" class="w-full py-4 rounded-2xl bg-alabaster text-onyx font-bold text-sm hover:bg-white transition flex items-center justify-center gap-2 shadow-lg cursor-pointer">
+                <span>Free conversation</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 4: MOSS & STONE SMOKE SPECIALTY & SECURITY ARCHITECTURE       -->
+  <!-- Synthesizing Image 3 (Moss & Stone Smoke #5C6658 / #8E998A / #E5E4E2) -->
+  <!-- ===================================================================== -->
+  <section id="architecture" class="relative text-alabaster py-20 sm:py-28 px-4 sm:px-8 overflow-hidden">
+    <div class="absolute inset-0 film-grain opacity-45"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto">
+      <div class="max-w-3xl space-y-3 mb-14 scrim">
+        <span class="inline-block px-3 py-1 rounded-full bg-alabaster/[0.06] border border-alabaster/15 font-mono text-[11px] uppercase tracking-widest text-alabaster font-semibold">
+          04 // WHO WE ARE
+        </span>
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-alabaster leading-[1.08]">
+          How we handle patient data
+        </h2>
+        <p class="text-sm sm:text-base text-alabaster/80 leading-relaxed">
+          We listen to how your chamber handles serials and follow-up, then choose the task that takes the most time and agree on one fix together in writing.
+        </p>
+      </div>
+
+      <!-- Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Specialty Card 1 -->
+        <div class="rounded-3xl bg-onyx/55 backdrop-blur-xl border border-alabaster/15 p-7 shadow-2xl">
+          <span class="font-mono text-xs text-cyan-300 font-semibold uppercase tracking-wider">PRACTICE</span>
+          <h3 class="text-xl font-bold text-alabaster mt-2 mb-2.5">Solo practices</h3>
+          <p class="text-sm text-alabaster/75 leading-relaxed">
+            We listen to how your practice handles serials and follow-up, then choose one fix together. Any trial is agreed in writing.
+          </p>
+        </div>
+
+        <!-- Specialty Card 2 -->
+        <div class="rounded-3xl bg-onyx/55 backdrop-blur-xl border border-alabaster/15 p-7 shadow-2xl">
+          <span class="font-mono text-xs text-cyan-300 font-semibold uppercase tracking-wider">PRACTICE</span>
+          <h3 class="text-xl font-bold text-alabaster mt-2 mb-2.5">Small clinics</h3>
+          <p class="text-sm text-alabaster/75 leading-relaxed">
+            We listen to how your clinic handles serials and follow-up, then choose one fix together. Any trial is agreed in writing.
+          </p>
+        </div>
+
+        <!-- Specialty Card 3 -->
+        <div class="rounded-3xl bg-onyx/55 backdrop-blur-xl border border-alabaster/15 p-7 shadow-2xl">
+          <span class="font-mono text-xs text-cyan-300 font-semibold uppercase tracking-wider">PRACTICE</span>
+          <h3 class="text-xl font-bold text-alabaster mt-2 mb-2.5">Specialist chambers</h3>
+          <p class="text-sm text-alabaster/75 leading-relaxed">
+            We listen to your chamber’s process, then choose one task to improve together. Any trial is agreed in writing.
+          </p>
+        </div>
+
+        <!-- Full-Width Patient Data Note -->
+        <div class="md:col-span-3 rounded-3xl bg-onyx/60 backdrop-blur-xl text-alabaster p-7 sm:p-9 border border-alabaster/15 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span class="font-mono text-xs uppercase tracking-widest text-alabaster/75">HOW WE HANDLE PATIENT DATA</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold tracking-tight">
+              We never ask for medical details.
+            </h3>
+            <p class="text-xs sm:text-sm text-alabaster/70">
+              We use appointment times and phone numbers only with the doctor’s written permission. We never ask for or use medical details. We do not sell data or exceed our agreed scope.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5 font-mono text-xs">
+            <span class="px-3.5 py-2 rounded-xl bg-alabaster/10 border border-alabaster/15">Times only</span>
+            <span class="px-3.5 py-2 rounded-xl bg-alabaster/10 border border-alabaster/15">Phones</span>
+            <span class="px-3.5 py-2 rounded-xl bg-alabaster/10 border border-alabaster/15">Written</span>
+            <span class="px-3.5 py-2 rounded-xl bg-alabaster/10 border border-alabaster/15">No med</span>
+            <span class="px-3.5 py-2 rounded-xl bg-alabaster/10 border border-alabaster/15">Not sold</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 5: FINAL CTA + FOOTER (monochrome)                            -->
+  <!-- ===================================================================== -->
+  <footer id="contact" class="relative text-alabaster py-20 sm:py-28 px-4 sm:px-8 overflow-hidden">
+    <div class="absolute inset-0 film-grain opacity-50"></div>
+    <div class="relative z-10 max-w-7xl mx-auto">
+      <div class="flex items-start justify-between gap-8">
+        <div class="space-y-4 max-w-3xl scrim">
+          <span class="font-mono text-xs uppercase tracking-widest text-ashlight">05 // CONTACT</span>
+          <h2 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.05] text-alabaster">Free conversation</h2>
+        </div>
+        <!-- Transparent Chrome Silver Twin-Chevron Z Emblem (Top Right Position) -->
+        <img class="chrome-z-mark hidden sm:block w-16 h-16 lg:w-20 lg:h-20 shrink-0" src="../assets/img/mark/zunahr-mark.webp" alt="Zunahr mark" style="object-fit: contain;" />
+      </div>
+
+      <!-- Editorial Description + Directional Action Links (Image 4 Middle) -->
+      <div class="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-6 scrim">
+          <p class="text-sm sm:text-base text-alabaster/90 leading-relaxed max-w-xl">
+            Book a free 15-minute conversation. We’ll listen to how your chamber handles patient serials and follow-up, then discuss one task that takes the most time. No medical details are needed.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-5 font-mono text-xs sm:text-sm">
+            <button type="button" onclick="openAuditModal()" class="px-6 py-3.5 rounded-xl bg-alabaster text-onyx font-sans font-bold text-sm hover:bg-white transition shadow-2xl cursor-pointer">
+              Free conversation
+            </button>
+            <a href="mailto:[placeholder]" class="inline-flex items-center gap-2 text-alabaster hover:text-amber-200 transition">
+              <span>[email]</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Pill Telemetry & Brand Bar (Image 4 Bottom Tribute) -->
+      <div class="mt-20 pt-8 border-t border-alabaster/20 flex flex-col md:flex-row items-center justify-between gap-4 scrim">
+        <div class="flex items-center gap-3">
+          <img class="chrome-z-mark w-8 h-8 shrink-0" src="../assets/img/mark/zunahr-mark.webp" alt="Zunahr mark" style="object-fit: contain;" />
+          <span class="text-2xl font-extrabold tracking-tighter text-alabaster">ZUNAHR</span>
+          <span class="font-mono text-xs text-alabaster/70">© 2026 Zunahr</span>
+        </div>
+
+        <!-- Rounded Telemetry Pill Frame from Image 4 -->
+        <div class="px-6 py-2.5 rounded-full border border-alabaster/40 bg-onyx/35 backdrop-blur-md flex flex-wrap items-center justify-center gap-4 sm:gap-8 font-mono text-[11px] text-alabaster/90">
+          <span>doctor.zunahr.com</span>
+          <span>Chattogram</span>
+          <span>Bangladesh</span>
+        </div>
+
+        <div class="flex items-center gap-5 font-mono text-xs text-alabaster/80">
+          <a href="#modules" class="hover:text-white transition">What we do</a>
+          <a href="#roi-simulator" class="hover:text-white transition">No-shows</a>
+          <span class="text-lg font-bold text-alabaster">Z</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- CONTACT MODAL                                                         -->
+  <!-- ===================================================================== -->
+  <div id="auditModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="hidden fixed inset-0 z-50 modal-backdrop bg-onyx/80 flex items-center justify-center p-4">
+    <div class="relative w-full max-w-lg rounded-3xl bg-[#1D1D1F] border border-alabaster/20 p-6 sm:p-8 shadow-2xl text-alabaster">
+      <button type="button" onclick="closeAuditModal()" aria-label="Close Modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-alabaster/10 hover:bg-alabaster/20 flex items-center justify-center text-alabaster transition cursor-pointer">
+        ✕
+      </button>
+
+      <!-- Form View -->
+      <div id="auditFormView">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyanfluid/20 border border-cyanfluid/40 font-mono text-[10px] uppercase tracking-widest text-cyan-300 mb-3">
+          <span>FREE 15-MINUTE CONVERSATION</span>
+        </div>
+        <h3 id="modalTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+          Book a free conversation
+        </h3>
+        <p class="text-xs sm:text-sm text-alabaster/70 mt-1.5 mb-6">
+          Tell us how your chamber handles patient serials and follow-up, and which task takes the most time.
+        </p>
+
+        <form id="auditForm" onsubmit="handleAuditSubmit(event)" class="space-y-4">
+          <div>
+            <label for="doctorName" class="block font-mono text-[11px] uppercase tracking-wider text-alabaster/75 mb-1.5">Your name</label>
+            <input id="doctorName" type="text" required placeholder="[name]" class="w-full px-4 py-3 rounded-xl bg-onyx border border-alabaster/20 text-sm text-alabaster placeholder-alabaster/35 focus:outline-none focus:border-cyanfluid" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="clinicEmail" class="block font-mono text-[11px] uppercase tracking-wider text-alabaster/75 mb-1.5">Email</label>
+              <input id="clinicEmail" type="email" required placeholder="[email placeholder]" class="w-full px-4 py-3 rounded-xl bg-onyx border border-alabaster/20 text-sm text-alabaster placeholder-alabaster/35 focus:outline-none focus:border-cyanfluid" />
+            </div>
+            <div>
+              <label for="specialtySelect" class="block font-mono text-[11px] uppercase tracking-wider text-alabaster/75 mb-1.5">Specialty</label>
+              <select id="specialtySelect" class="w-full px-4 py-3 rounded-xl bg-onyx border border-alabaster/20 text-sm text-alabaster focus:outline-none focus:border-cyanfluid">
+                <option value="Solo practice">Solo practice</option>
+                <option value="Small clinic">Small clinic</option>
+                <option value="Specialist chamber">Specialist chamber</option>
+                <option value="Something else">Something else</option>
+                <option value="Not sure">Not sure</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="bottleneckSelect" class="block font-mono text-[11px] uppercase tracking-wider text-alabaster/75 mb-1.5">Biggest headache</label>
+            <select id="bottleneckSelect" class="w-full px-4 py-3 rounded-xl bg-onyx border border-alabaster/20 text-sm text-alabaster focus:outline-none focus:border-cyanfluid">
+              <option value="Patient serials">Patient serials</option>
+              <option value="Missed appointments">Missed appointments</option>
+              <option value="Follow-up">Follow-up</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 mt-2 rounded-xl bg-alabaster text-onyx font-bold text-sm hover:bg-white transition shadow-xl cursor-pointer">
+            Free conversation →
+          </button>
+        </form>
+      </div>
+
+      <!-- Confirmation View -->
+      <div id="auditSuccessView" class="hidden text-center py-6 space-y-4">
+        <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center mx-auto text-2xl font-bold">
+          ✓
+        </div>
+        <h4 class="text-2xl font-extrabold text-alabaster">Message ready</h4>
+        <p id="confirmationSummary" class="text-sm text-alabaster/80 leading-relaxed max-w-md mx-auto">
+          Opens WhatsApp; nothing is stored here.
+        </p>
+        <div class="p-4 rounded-2xl bg-onyx border border-alabaster/15 font-mono text-xs text-alabaster/75">
+          UNSAVED <span id="confirmedEmailDisplay" class="text-cyan-300"></span>
+        </div>
+        <button type="button" onclick="closeAuditModal()" class="px-6 py-2.5 rounded-xl bg-alabaster text-onyx font-semibold text-xs uppercase tracking-wider hover:bg-white transition cursor-pointer">
+          Back to Zunahr
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VANILLA JAVASCRIPT: SHEER SILK CANVAS, ROI ENGINE & TELEMETRY TABS    -->
+  <!-- ===================================================================== -->
+  <script>
+    // 0. Language state + helpers
+    let LANG = 'en';
+    let currentTab = 'intake';
+    const toBn = (v) => String(v).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+    const fmtNum = (n) => n.toLocaleString(LANG === 'bn' ? 'bn-BD' : undefined);
+
+    // 1. Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+    }
+
+    // 2. Subtle Hero Fluid Aura Parallax on Mouse Move
+    const heroSection = document.getElementById('top');
+    const heroAura = document.getElementById('heroAura');
+
+    heroSection.addEventListener('mousemove', (e) => {
+      const rect = heroSection.getBoundingClientRect();
+      const xPct = (e.clientX - rect.left) / rect.width - 0.5;
+      const yPct = (e.clientY - rect.top) / rect.height - 0.5;
+      heroAura.style.transform = `translate3d(${xPct * 28}px, ${yPct * 24}px, 0) scale(1.03)`;
+    });
+
+    // 3. Sheer Black Silk Ribbon Waves Canvas (Inspired by Reference Image 2)
+    (function initSilkCanvas() {
+      const canvas = document.getElementById('silkRibbonCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let time = 0;
+      let pointerY = 0.5;
+
+      function resizeCanvas() {
+        const parent = canvas.parentElement;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = parent.offsetWidth;
+        height = parent.offsetHeight;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      canvas.parentElement.addEventListener('mousemove', (e) => {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        pointerY = (e.clientY - rect.top) / rect.height;
+      });
+
+      function drawSilkMesh() {
+        ctx.clearRect(0, 0, width, height);
+        time += 0.008;
+
+        // Render 3 sculptural multi-strand sheer black silk ribbons flowing diagonally
+        const ribbonConfigs = [
+          { baseY: height * 0.22, amp: 65, freq: 0.0032, strands: 26, spread: 72, speed: 1.0, alpha: 0.045 },
+          { baseY: height * 0.54, amp: 85, freq: 0.0026, strands: 32, spread: 95, speed: -0.75, alpha: 0.05 },
+          { baseY: height * 0.82, amp: 58, freq: 0.0038, strands: 24, spread: 64, speed: 0.85, alpha: 0.04 },
+        ];
+
+        ribbonConfigs.forEach((cfg, rIdx) => {
+          for (let s = 0; s < cfg.strands; s++) {
+            const norm = s / cfg.strands;
+            const offset = (norm - 0.5) * cfg.spread;
+            // Edge strands slightly darker to mimic translucent folded organza/silk in Image 2
+            const edgeFactor = Math.sin(norm * Math.PI);
+            ctx.strokeStyle = `rgba(10, 10, 10, ${cfg.alpha * (0.45 + edgeFactor * 0.9)})`;
+            ctx.lineWidth = 1.15;
+
+            ctx.beginPath();
+            for (let x = -40; x <= width + 40; x += 18) {
+              const wave1 = Math.sin(x * cfg.freq + time * cfg.speed + rIdx) * cfg.amp;
+              const wave2 = Math.cos(x * cfg.freq * 1.7 - time * 0.6 + norm * 2.4) * (cfg.amp * 0.42);
+              const twist = Math.sin(x * 0.0045 + time + norm * 3.1) * (offset * 0.85);
+              const mouseInfluence = (pointerY - 0.5) * 35 * Math.sin(x * 0.003);
+              const y = cfg.baseY + wave1 + wave2 + twist + mouseInfluence;
+
+              if (x === -40) {
+                ctx.moveTo(x, y);
+              } else {
+                ctx.lineTo(x, y);
+              }
+            }
+            ctx.stroke();
+          }
+        });
+
+        requestAnimationFrame(drawSilkMesh);
+      }
+
+      drawSilkMesh();
+    })();
+
+    // 4. Interactive Workflow Execution Console Tabs
+    const workflowData = {
+      intake: {
+        title: 'A // BOOKING', badge: 'ILLUSTRATION ONLY',
+        steps: [
+          { tag: 'LISTEN', time: '', label: 'YOU EXPLAIN', detail: 'We begin by listening to how your chamber handles patient serials. You can describe your current process in your own words; no medical details are needed.' },
+          { tag: 'FIND', time: '', label: 'WE LISTEN', detail: 'Together we identify the one follow-up task that takes the most time. We discuss how your chamber handles it and one small change to try.' },
+          { tag: 'FIX', time: '', label: 'ONE SMALL CHANGE', detail: 'We agree in writing on one small fix and a free trial period before we begin. Together, we decide what the trial covers.' },
+        ],
+      },
+      backfill: {
+        title: 'B // MISSED VISIT', badge: 'ILLUSTRATION ONLY',
+        steps: [
+          { tag: 'LISTEN', time: '', label: 'A VISIT IS MISSED', detail: 'Tell us how your chamber handles missed visits and follow-up. We listen to your process, without medical details.' },
+          { tag: 'FIND', time: '', label: 'WE FIND ONE TASK', detail: 'We listen to how your chamber handles follow-up, identify the most time-consuming task, and discuss one small change together.' },
+          { tag: 'FIX', time: '', label: 'WE AGREE TO TRY', detail: 'We agree in writing on one small fix and a free trial period. Together, we decide the trial’s scope before we begin.' },
+        ],
+      },
+      recall: {
+        title: 'C // FOLLOW-UP', badge: 'ILLUSTRATION ONLY',
+        steps: [
+          { tag: 'LISTEN', time: '', label: 'WE HEAR YOUR PROCESS', detail: 'Tell us how your chamber handles follow-up after a missed visit. Describe your process; we do not need medical details.' },
+          { tag: 'FIND', time: '', label: 'WE PICK ONE TASK', detail: 'We listen to how your chamber handles follow-up, identify the task that takes the most time, and discuss a small fix together.' },
+          { tag: 'FIX', time: '', label: 'WE WRITE IT DOWN', detail: 'We agree in writing on one fix and a free trial period, then decide the scope together before we begin.' },
+        ],
+      },
+    };
+
+    const workflowDataBn = {
+      intake: {
+        title: 'ক // বুকিং', badge: 'বাস্তব তথ্য নয়',
+        steps: [
+          { tag: 'শুনি', time: '', label: 'আপনি বলুন', detail: 'আপনার চেম্বারে রোগীর সিরিয়াল কীভাবে সামলানো হয়, তা আগে শুনি। আপনার বর্তমান প্রক্রিয়াটি নিজের ভাষায় বলতে পারেন; চিকিৎসার তথ্যের প্রয়োজন নেই।' },
+          { tag: 'খুঁজি', time: '', label: 'আমরা শুনি', detail: 'একসঙ্গে বেশি সময় নেওয়া ফলো-আপের কাজটি খুঁজি। চেম্বারে কীভাবে হয়, তা শুনে একটি ছোট পরিবর্তনের কথা বলি।' },
+          { tag: 'ঠিক করি', time: '', label: 'একটি ছোট পরিবর্তন', detail: 'শুরু করার আগে একটি ছোট সমাধান ও বিনামূল্যের পরীক্ষামূলক সময় লিখিতভাবে ঠিক করি। পরীক্ষার বিষয় একসঙ্গে নির্ধারণ করি।' },
+        ],
+      },
+      backfill: {
+        title: 'খ // অনুপস্থিত ভিজিট', badge: 'বাস্তব তথ্য নয়',
+        steps: [
+          { tag: 'শুনি', time: '', label: 'ভিজিট হয়নি', detail: 'রোগী না এলে আপনার চেম্বারে কীভাবে সামলানো হয়, তা বলুন। চিকিৎসার তথ্য ছাড়াই আমরা শুনি।' },
+          { tag: 'খুঁজি', time: '', label: 'একটি কাজ খুঁজি', detail: 'ফলো-আপের ধরন শুনে সবচেয়ে বেশি সময় নেওয়া কাজটি চিহ্নিত করি এবং একসঙ্গে একটি ছোট পরিবর্তনের কথা বলি।' },
+          { tag: 'ঠিক করি', time: '', label: 'চেষ্টায় সম্মত', detail: 'একটি ছোট সমাধান ও বিনামূল্যের পরীক্ষামূলক সময় লিখিতভাবে ঠিক করি। শুরু করার আগে পরীক্ষার সীমা একসঙ্গে স্থির করি।' },
+        ],
+      },
+      recall: {
+        title: 'গ // ফলো-আপ', badge: 'বাস্তব তথ্য নয়',
+        steps: [
+          { tag: 'শুনি', time: '', label: 'কাজ শুনি', detail: 'মিস হওয়া ভিজিটের পর আপনার চেম্বার কীভাবে ফলো-আপ করে, তা বলুন। নিজের প্রক্রিয়া বলুন; চিকিৎসার তথ্য দরকার নেই।' },
+          { tag: 'খুঁজি', time: '', label: 'এক কাজ বাছি', detail: 'ফলো-আপের প্রক্রিয়া শুনে সবচেয়ে বেশি সময় নেওয়া কাজটি খুঁজি এবং একসঙ্গে একটি ছোট সমাধান নিয়ে কথা বলি।' },
+          { tag: 'ঠিক করি', time: '', label: 'লিখে রাখি', detail: 'লিখিতভাবে সমাধান ও বিনামূল্যের পরীক্ষার সময় ঠিক করি; কাজের পরিধি একসঙ্গে স্থির করি।' },
+        ],
+      },
+    };
+
+    function switchWorkflowTab(tabKey) {
+      const data = (LANG === 'bn' ? workflowDataBn : workflowData)[tabKey];
+      if (!data) return;
+      currentTab = tabKey;
+
+      // Update active button styles
+      document.querySelectorAll('.workflow-tab').forEach((btn) => {
+        const isTarget = btn.getAttribute('data-tab') === tabKey;
+        btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+        if (isTarget) {
+          btn.className = 'workflow-tab px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider bg-alabaster text-onyx font-semibold transition cursor-pointer';
+        } else {
+          btn.className = 'workflow-tab px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider text-alabaster/75 hover:text-alabaster transition cursor-pointer';
+        }
+      });
+
+      document.getElementById('workflowTitle').textContent = data.title;
+      document.getElementById('workflowBadge').textContent = data.badge;
+
+      const container = document.getElementById('workflowStepsContainer');
+      container.innerHTML = data.steps
+        .map(
+          (step) => `
+          <div class="rounded-2xl bg-alabaster/[0.05] border border-alabaster/12 p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-[11px] mb-3">
+                <span class="text-cyan-300 font-semibold">${step.tag}</span>
+                <span class="text-alabaster/55">${step.time}</span>
+              </div>
+              <h4 class="text-base font-bold text-alabaster mb-2">${step.label}</h4>
+              <p class="text-xs sm:text-sm text-alabaster/70 leading-relaxed">${step.detail}</p>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    // Initialize default workflow tab
+    switchWorkflowTab('intake');
+
+    // 5. Real-Time Practice ROI Simulator
+    const visitsSlider = document.getElementById('visitsSlider');
+    const valueSlider = document.getElementById('valueSlider');
+    const adminSlider = document.getElementById('adminSlider');
+
+    function recalculateROI() {
+      const weeklyPatients = Number(visitsSlider.value);
+      const feePerVisit = Number(valueSlider.value);
+      const missedPerWeek = Number(adminSlider.value);
+      const bnMode = LANG === 'bn';
+      const monthlyValue = missedPerWeek * feePerVisit * 4.3;
+      const yearlyValue = monthlyValue * 12;
+      const yearlyMissed = missedPerWeek * 52;
+
+      document.getElementById('visitsValue').textContent = bnMode
+        ? `${fmtNum(weeklyPatients)} / সপ্তাহ`
+        : `${weeklyPatients} / wk`;
+      document.getElementById('visitValueDisplay').textContent = bnMode ? toBn(String(feePerVisit)) : String(feePerVisit);
+      document.getElementById('adminValueDisplay').textContent = bnMode
+        ? `${fmtNum(missedPerWeek)} / সপ্তাহ`
+        : `${missedPerWeek} / wk`;
+      document.getElementById('annualGrowthOutput').textContent = fmtNum(Math.round(monthlyValue));
+      document.getElementById('monthlyLiftOutput').innerHTML = `${fmtNum(yearlyMissed)}<span class="text-xs font-mono text-alabaster/60 font-normal">${bnMode ? ' / বছর' : ' / yr'}</span>`;
+      document.getElementById('hoursSavedOutput').innerHTML = `${fmtNum(Math.round(yearlyValue))}<span class="text-xs font-mono text-amber-400 font-normal">${bnMode ? ' / বছর' : ' / yr'}</span>`;
+      document.getElementById('weeksSavedOutput').textContent = bnMode ? 'আপনার দেওয়া মান থেকে হিসাব' : 'Calculated from your values';
+    }
+
+    visitsSlider.addEventListener('input', recalculateROI);
+    valueSlider.addEventListener('input', recalculateROI);
+    adminSlider.addEventListener('input', recalculateROI);
+    recalculateROI();
+
+    // 6. Audit Booking Modal Controls
+    const auditModal = document.getElementById('auditModal');
+    const auditFormView = document.getElementById('auditFormView');
+    const auditSuccessView = document.getElementById('auditSuccessView');
+
+    function openAuditModal() {
+      auditFormView.classList.remove('hidden');
+      auditSuccessView.classList.add('hidden');
+      auditModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAuditModal() {
+      auditModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    auditModal.addEventListener('click', (e) => {
+      if (e.target === auditModal) {
+        closeAuditModal();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !auditModal.classList.contains('hidden')) {
+        closeAuditModal();
+      }
+    });
+
+    const WHATSAPP_NUMBER = '[placeholder]';
+
+    function handleAuditSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('doctorName').value.trim();
+      const email = document.getElementById('clinicEmail').value.trim();
+      const specialty = document.getElementById('specialtySelect').value;
+      const priority = document.getElementById('bottleneckSelect').value;
+      const message = [
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Specialty: ${specialty}`,
+        `Biggest headache: ${priority}`,
+      ].join('\n');
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      document.getElementById('confirmationSummary').textContent = LANG === 'bn'
+        ? 'WhatsApp-এ বার্তাটি খুলবে; এখানে তথ্য জমা থাকে না।'
+        : 'Opens WhatsApp; nothing is stored here.';
+      document.getElementById('confirmedEmailDisplay').textContent = LANG === 'bn' ? 'এই সাইটে নয়' : 'on this site';
+      auditFormView.classList.add('hidden');
+      auditSuccessView.classList.remove('hidden');
+    }
+  </script>
+
+<script>
+/* ---------- Bangla / English switch ---------- */
+const I18N_BN = {"What we do":"কী করি","How we work":"কাজের ধরন","Missed appointments":"মিস অ্যাপয়েন্টমেন্ট","Who we are":"আমরা কারা","Contact":"যোগাযোগ","CHATTOGRAM, BANGLADESH":"চট্টগ্রাম, বাংলাদেশ","A SMALL TEAM IN CHATTOGRAM":"চট্টগ্রামের একটি ছোট দল","Serials, made simple":"রোগীর সিরিয়াল সহজ করি","FIRST WE LISTEN":"আগে শুনি","Listen first. Pick one fix.":"আগে শুনি, তারপর একটি বিষয় বেছে নিই।","DATA CARE":"তথ্য","Times and phones only":"শুধু সময় ও ফোন নম্বর","Based in Chattogram, Bangladesh":"আমরা চট্টগ্রাম, বাংলাদেশে আছি","Patient serials and follow-up, made simple.":"রোগীর সিরিয়াল ও ফলো-আপ সহজ করি।","We are a small team in Chattogram. We are learning how doctors manage patient serials and follow-up, and working with them on the one thing that costs the most time.":"আমরা চট্টগ্রামের একটি ছোট দল। চিকিৎসকেরা রোগীর সিরিয়াল ও ফলো-আপ কীভাবে সামলান, তা শিখছি এবং তাঁদের সঙ্গে মিলে সবচেয়ে বেশি সময় নেওয়া একটি কাজ সহজ করছি।","Talk to us on WhatsApp":"হোয়াটসঅ্যাপে কথা বলুন","→ Missed appointments cost?":"→ অ্যাপয়েন্টমেন্ট মিস হলে খরচ কত?","FREE FIRST CONVERSATION":"বিনামূল্যের প্রথম আলাপ","CHATTOGRAM":"চট্টগ্রাম","15-MINUTE CONVERSATION":"১৫ মিনিটের আলাপ","min":"মিনিট","Free conversation":"বিনামূল্যের আলাপ","FOUNDERS":"প্রতিষ্ঠাতা","A small team in Chattogram":"চট্টগ্রামের ছোট দল","1":"১","CITY: CHATTOGRAM":"শহর: চট্টগ্রাম","Z":"জেড","doctor.zunahr.com":"doctor.zunahr.com","Appointment times only":"শুধু সময়","Written permission":"লিখিত অনুমতি","No data sold":"তথ্য বিক্রি হয় না","01 // WHAT WE DO":"০১ // আমরা যা করি","We listen, find one task, and fix it with you.":"আমরা শুনি, একটি কাজ খুঁজি এবং আপনার সঙ্গে মিলে সমাধান করি।","We start by listening to how your chamber handles patient serials.":"আপনার চেম্বারে রোগীর সিরিয়াল কীভাবে সামলানো হয়, তা শুনে আমরা শুরু করি।","SERIALS":"সিরিয়াল","FOLLOW-UP":"ফলো-আপ","ONE FIX":"সমাধান","DATA":"তথ্য","01 LISTEN":"০১ শুনি","Patient serials, made simple":"রোগীর সিরিয়াল সহজভাবে","We listen to how your chamber handles patient serials.":"আপনার চেম্বারে রোগীর সিরিয়াল কীভাবে সামলানো হয়, তা আমরা শুনি।","Serials":"সিরিয়াল","We listen first":"আগে আমরা শুনি","02 FIND":"০২ খুঁজি","One follow-up task":"একটি ফলো-আপের কাজ","We find the one follow-up task that costs you the most time.":"ফলো-আপের যে কাজটি সবচেয়ে বেশি সময় নেয়, সেটি আমরা খুঁজি।","Follow-up":"ফলো-আপ","One task":"একটি কাজ","03 FIX":"০৩ সমাধান","One fix, in writing":"লিখিতভাবে একটি সমাধান","We fix that one thing with you, free for a trial period, agreed in writing.":"লিখিত সম্মতিতে, বিনা খরচে পরীক্ষামূলক সময়ের জন্য সেই একটি কাজ আপনার সঙ্গে মিলে সহজ করি।","Free trial":"বিনামূল্যের পরীক্ষা","Agreed in writing":"লিখিত সম্মতি","04 KEEP IT SAFE":"০৪ তথ্যের যত্ন","Patient data, handled simply":"রোগীর তথ্যের যত্ন","We use appointment times and phone numbers only, never medical details.":"আমরা শুধু অ্যাপয়েন্টমেন্টের সময় ও ফোন নম্বর ব্যবহার করি, চিকিৎসার তথ্য নয়।","No medical details":"চিকিৎসার তথ্য নয়","02 // HOW WE WORK":"০২ // আমরা যেভাবে কাজ করি","A simple example of our process.":"আমাদের কাজের একটি সহজ উদাহরণ।","Booking":"বুকিং","Missed visit":"মিস","03 // MISSED APPOINTMENTS":"০৩ // মিস হওয়া অ্যাপয়েন্টমেন্ট","What do missed appointments cost you?":"মিস হলে খরচ কত?","Example values, change them. This is arithmetic on your own numbers. It does not promise what we can recover.":"উদাহরণ হিসেবে দেওয়া মান বদলে নিন। এটি আপনার দেওয়া সংখ্যার হিসাব; কতটা ফেরত পাওয়া যাবে তার প্রতিশ্রুতি নয়।","Patients per week":"প্রতি সপ্তাহে রোগী","Fee per visit (BDT)":"প্রতি ভিজিটের ফি (BDT)","Missed appointments per week":"সপ্তাহে মিস অ্যাপয়েন্টমেন্ট","500 BDT":"৫০০ BDT","1,000 BDT":"১,০০০ BDT","2,000 BDT":"২,০০০ BDT","VALUE OF MISSED APPOINTMENTS / MONTH":"মাসে মিস হওয়া অ্যাপয়েন্টমেন্টের মূল্য","At 4.3 weeks per month.":"মাসে ৪.৩ সপ্তাহ ধরে।","VALUE OF MISSED APPOINTMENTS / YEAR":"বছরে মিস হওয়া অ্যাপয়েন্টমেন্টের মূল্য","Calculated from your values":"আপনার দেওয়া মান থেকে হিসাব","MISSED VISITS / YEAR":"বছরে মিস হওয়া ভিজিট","Based on your values":"আপনার দেওয়া মানের ভিত্তিতে","04 // WHO WE ARE":"০৪ // আমরা কারা","How we handle patient data":"রোগীর তথ্য আমরা যেভাবে সামলাই","We start by listening and picking one fix together.":"আমরা আগে শুনি, তারপর একসঙ্গে একটি বিষয় বেছে নিই।","PRACTICE":"চেম্বার","Solo practices":"একক চিকিৎসকের চেম্বার","Small clinics":"ছোট ক্লিনিক","Specialist chambers":"বিশেষজ্ঞের চেম্বার","We start by listening and picking one fix.":"আমরা আগে শুনি, তারপর একটি বিষয় বেছে নিই।","HOW WE HANDLE PATIENT DATA":"রোগীর তথ্য আমরা যেভাবে সামলাই","We never ask for medical details.":"আমরা কখনো চিকিৎসার তথ্য চাই না।","We use appointment times and phone numbers only, never medical details, only with the doctor’s written permission. We do not sell data.":"চিকিৎসকের লিখিত অনুমতি নিয়ে আমরা শুধু অ্যাপয়েন্টমেন্টের সময় ও ফোন নম্বর ব্যবহার করি, চিকিৎসার তথ্য নয়। আমরা তথ্য বিক্রি করি না।","Times only":"শুধু সময়","Phones":"ফোন নম্বর","Written":"লিখিত","No med":"চিকিৎসার তথ্য নয়","Not sold":"বিক্রি হয় না","05 // CONTACT":"০৫ // যোগাযোগ","Let’s talk.":"চলুন কথা বলি।","Book a free 15-minute conversation.":"বিনামূল্যে ১৫ মিনিট কথা বলুন।","[email placeholder]":"[ইমেইল [placeholder]]","© 2026 Zunahr":"© ২০২৬ Zunahr","Chattogram, Bangladesh":"চট্টগ্রাম, বাংলাদেশ","Message ready":"বার্তা প্রস্তুত","Opens WhatsApp; nothing is stored here.":"WhatsApp-এ বার্তাটি খুলবে; এখানে তথ্য জমা থাকে না।","UNSAVED":"সংরক্ষিত নয়","on this site":"এই সাইটে","Back to Zunahr":"Zunahr-এ ফিরুন","FREE 15-MINUTE CONVERSATION":"বিনামূল্যে ১৫ মিনিটের আলাপ","Book a free conversation":"বিনামূল্যে কথা বলুন","Tell us how your chamber handles serials and follow-up.":"আপনার চেম্বারে সিরিয়াল ও ফলো-আপ কীভাবে সামলানো হয়, বলুন।","Your name":"আপনার নাম","Email":"ইমেইল","Specialty":"বিশেষত্ব","Solo practice":"একক চেম্বার","Small clinic":"ছোট ক্লিনিক","Specialist chamber":"বিশেষজ্ঞের চেম্বার","Something else":"অন্য কিছু","Not sure":"নিশ্চিত নই","Other":"অন্যান্য","Biggest headache":"সবচেয়ে বড় অসুবিধা","Patient serials":"রোগীর সিরিয়াল","Free conversation →":"বিনামূল্যে কথা বলুন →","ILLUSTRATION ONLY":"শুধু উদাহরণ","15":"১৫","3":"৩","Listen. Pick one fix.":"আগে শুনি; একটি ঠিক করি","SMALL TEAM":"ছোট দল","No-shows":"অনুপস্থিতি","We start by listening to how your chamber handles patient serials and where follow-up takes most effort.":"আপনার চেম্বারে রোগীর সিরিয়াল কীভাবে সামলানো হয় এবং ফলো-আপে কোন কাজে বেশি সময় লাগে, তা শুনে আমরা শুরু করি।","We begin by listening to how your chamber handles patient serials. We ask about the process, where follow-up fits, and which task feels most time-consuming. No medical details are needed.":"আপনার চেম্বারে রোগীর সিরিয়াল কীভাবে সামলানো হয়, তা আগে শুনি। প্রক্রিয়াটি, ফলো-আপের সঙ্গে এর সম্পর্ক এবং কোন কাজে সবচেয়ে বেশি সময় যায়—এসব বুঝি। চিকিৎসার তথ্যের প্রয়োজন নেই।","After listening to your current process, we work with you to identify the follow-up task that takes the most time. We talk through how it is handled today and whether one small change is worth trying.":"আপনার বর্তমান কাজের ধরন শুনে, ফলো-আপের যে কাজটি সবচেয়ে বেশি সময় নেয় তা একসঙ্গে চিহ্নিত করি। কাজটি এখন কীভাবে হয় এবং ছোট কোনো পরিবর্তন কাজে লাগবে কি না, তা আলোচনা করি।","Together, we choose one small fix and agree in writing on a free trial period. The doctor and our team decide what the trial covers before we begin.":"আমরা একসঙ্গে একটি ছোট সমাধান বেছে নিয়ে বিনামূল্যের পরীক্ষামূলক সময় লিখিতভাবে ঠিক করি। শুরু করার আগে ডাক্তার ও আমাদের দল মিলে পরীক্ষার বিষয় নির্ধারণ করেন।","With the doctor’s written permission, we use only appointment times and phone numbers. We never request or use medical details, and we do not sell data. We agree what is needed before starting.":"ডাক্তারের লিখিত অনুমতি নিয়ে আমরা শুধু অ্যাপয়েন্টমেন্টের সময় ও ফোন নম্বর ব্যবহার করি। চিকিৎসার তথ্য চাই না বা ব্যবহার করি না, তথ্য বিক্রিও করি না। শুরু করার আগে প্রয়োজনীয় বিষয় একমত হয়ে নিই।","A simple illustration of how we begin together.":"কাজ শুরুর সহজ একটি চিত্র।","We listen to how your chamber handles serials and follow-up, then choose the task that takes the most time and agree on one fix together.":"আপনার চেম্বারে রোগীর সিরিয়াল ও ফলো-আপ কীভাবে চলে, তা শুনি। সবচেয়ে বেশি সময় নেওয়া কাজটি একসঙ্গে বেছে নিই।","We listen to how your practice handles serials and follow-up, then choose one fix together. Any trial is agreed in writing.":"আপনার চেম্বারে সিরিয়াল ও ফলো-আপ কীভাবে চলে, তা শুনে একসঙ্গে একটি সমাধান বেছে নিই। পরীক্ষামূলক কাজ লিখিতভাবে ঠিক করি।","We listen to how your clinic handles serials and follow-up, then choose one fix together. Any trial is agreed in writing.":"আপনার ক্লিনিকে সিরিয়াল ও ফলো-আপ কীভাবে চলে, তা শুনে একসঙ্গে একটি সমাধান বেছে নিই। পরীক্ষামূলক কাজ লিখিতভাবে ঠিক করি।","We listen to your chamber’s process, then choose one task to improve together. Any trial is agreed in writing.":"আপনার চেম্বারের কাজের ধরন শুনে একসঙ্গে উন্নতির জন্য একটি কাজ বেছে নিই। পরীক্ষামূলক কাজ লিখিতভাবে ঠিক করি।","Book a free 15-minute conversation. We’ll listen to how your chamber handles patient serials and follow-up, then discuss one task that takes the most time. No medical details are needed.":"বিনামূল্যে ১৫ মিনিট কথা বলুন। আপনার চেম্বারে রোগীর সিরিয়াল ও ফলো-আপ কীভাবে চলে, আমরা শুনব। সবচেয়ে বেশি সময় নেওয়া কাজটি নিয়ে আলোচনা করব; চিকিৎসার তথ্যের প্রয়োজন নেই।","Tell us how your chamber handles patient serials and follow-up, and which task takes the most time.":"আপনার চেম্বারে রোগীর সিরিয়াল ও ফলো-আপ কীভাবে চলে এবং কোন কাজে সবচেয়ে বেশি সময় যায়, বলুন।","03 // No-shows":"০৩ // অনুপস্থিতি","CHATTOGRAM, BD":"চট্টগ্রাম, বাংলাদেশ","zunahr.com":"zunahr.com","Permission":"অনুমতি","MISSED VALUE / MONTH (BDT)":"মাসিক মূল্য (BDT)","YEAR VALUE BDT":"বছরের মূল্য BDT","MISSED / YEAR":"মিস / বছর","[email]":"[ইমেইল]","We listen to how your chamber handles patient serials, where follow-up fits, and which task takes the most time. We ask what you have tried before discussing one small change together. No medical details are needed.":"আপনার চেম্বারে রোগীর সিরিয়াল কীভাবে সামলানো হয়, ফলো-আপ কোথায় আসে এবং কোন কাজে সবচেয়ে বেশি সময় যায়—তা শুনি। আগে কী চেষ্টা করেছেন জেনে, একসঙ্গে একটি ছোট পরিবর্তন নিয়ে কথা বলি। চিকিৎসার তথ্যের দরকার নেই।","We agree in writing on one small fix and a free trial period. The doctor and our team decide what the trial covers, what changes, and when to review whether it helped.":"ছোট সমাধান ও বিনামূল্যের পরীক্ষামূলক সময় লিখিতভাবে ঠিক করি। পরীক্ষায় কী থাকবে, কী বদলাবে এবং কখন পর্যালোচনা হবে—ডাক্তার ও আমাদের দল মিলে তা স্থির করেন।","We listen to how your chamber handles serials and follow-up, then choose the task that takes the most time and agree on one fix together in writing.":"আপনার চেম্বারে সিরিয়াল ও ফলো-আপ কীভাবে চলে, তা শুনে সবচেয়ে বেশি সময় নেওয়া কাজটি বেছে নিই। একটি সমাধানে একমত হয়ে লিখিতভাবে ঠিক করি।","We use appointment times and phone numbers only with the doctor’s written permission. We never ask for or use medical details. We do not sell data or exceed our agreed scope.":"ডাক্তারের লিখিত অনুমতি থাকলেই আমরা অ্যাপয়েন্টমেন্টের সময় ও ফোন নম্বর ব্যবহার করি। চিকিৎসার তথ্য চাই না বা ব্যবহার করি না। তথ্য বিক্রি করি না, আর সম্মত সীমার বাইরে যাই না।","01 // What we do":"০১ // কাজ","02 // How we work":"০২ // কাজের ধরন","04 // Who we are":"০৪ // আমরা কারা","Chattogram":"চট্টগ্রাম","Bangladesh":"বাংলাদেশ"};
+const I18N_ATTR_BN = {"Primary Navigation":"প্রধান নেভিগেশন","Toggle Menu":"মেনু খুলুন বা বন্ধ করুন","Language / ভাষা":"ভাষা","Close Modal":"বন্ধ করুন","Zunahr mark":"Zunahr-এর চিহ্ন","Patient follow-up":"রোগীর ফলো-আপ","[name]":"[নাম]","[email placeholder]":"[ইমেইল [placeholder]]"};
+const TITLE_BN = 'Zunahr — রোগীর সিরিয়াল ও ফলো-আপ সহজভাবে';
+const DESC_BN = 'চট্টগ্রামের একটি ছোট দল চিকিৎসকদের রোগীর সিরিয়াল ও ফলো-আপ সামলানোর ধরন শিখছে এবং সবচেয়ে সময়সাপেক্ষ একটি কাজে তাঁদের সঙ্গে কাজ করছে।';
+const norm = (x) => x.replace(/\s+/g, ' ').trim();
+const trBn = (x) => I18N_BN[norm(x)] || x;
+const nodeOrig = new WeakMap();
+const attrOrig = new WeakMap();
+const SKIP_IDS = ['workflowTitle','workflowBadge','workflowStepsContainer','visitsValue','visitValueDisplay','adminValueDisplay','annualGrowthOutput','monthlyLiftOutput','hoursSavedOutput','weeksSavedOutput','confirmationSummary','confirmedEmailDisplay'];
+const EN_TITLE = document.title;
+const metaDesc = document.querySelector('meta[name="description"]');
+const EN_DESC = metaDesc ? metaDesc.getAttribute('content') : '';
+
+function translateDOM() {
+  const toBnMode = LANG === 'bn';
+  const skipEls = SKIP_IDS.map((id) => document.getElementById(id)).filter(Boolean);
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach((n) => {
+    const p = n.parentElement;
+    if (!p || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName)) return;
+    if (skipEls.some((el) => el.contains(p))) return;
+    if (toBnMode) {
+      const key = norm(n.nodeValue);
+      if (!key || !I18N_BN[key]) return;
+      if (!nodeOrig.has(n)) nodeOrig.set(n, n.nodeValue);
+      const raw = nodeOrig.get(n);
+      const lead = raw.match(/^\s*/)[0], trail = raw.match(/\s*$/)[0];
+      n.nodeValue = lead + I18N_BN[key] + trail;
+      p.classList.add('bn-text');
+    } else if (nodeOrig.has(n)) {
+      n.nodeValue = nodeOrig.get(n);
+      nodeOrig.delete(n);
+      p.classList.remove('bn-text');
+    }
+  });
+  document.querySelectorAll('[placeholder],[aria-label]').forEach((el) => {
+    ['placeholder', 'aria-label'].forEach((a) => {
+      if (!el.hasAttribute(a)) return;
+      if (el.closest('#langSwitch')) return;
+      const store = attrOrig.get(el) || {};
+      if (toBnMode) {
+        const cur = el.getAttribute(a);
+        const key = store[a] || cur;
+        if (I18N_ATTR_BN[key]) { store[a] = key; attrOrig.set(el, store); el.setAttribute(a, I18N_ATTR_BN[key]); }
+      } else if (store[a]) { el.setAttribute(a, store[a]); delete store[a]; }
+    });
+  });
+  document.title = toBnMode ? TITLE_BN : EN_TITLE;
+  if (metaDesc) metaDesc.setAttribute('content', toBnMode ? DESC_BN : EN_DESC);
+}
+
+function setLang(l, persist) {
+  LANG = l === 'bn' ? 'bn' : 'en';
+  document.documentElement.lang = LANG;
+  translateDOM();
+  switchWorkflowTab(currentTab);
+  recalculateROI();
+  document.querySelectorAll('#langSwitch button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === LANG ? 'true' : 'false'));
+  if (persist) { try { localStorage.setItem('zunahr-lang', LANG); } catch (e) {} }
+  window.dispatchEvent(new Event('resize'));
+}
+
+document.querySelectorAll('#langSwitch button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
+(function initLang() {
+  let l = 'en';
+  try { l = localStorage.getItem('zunahr-lang') || 'en'; } catch (e) {}
+  const q = new URLSearchParams(location.search).get('lang');
+  if (q === 'bn' || q === 'en') l = q;
+  if (l === 'bn') setLang('bn', false);
+})();
+</script>
+
+<script>
+/* The hero gradient field drifts slower than the page, so every section sits on the same flowing surface */
+(function () {
+  const field = document.getElementById('flowField');
+  if (!field) return;
+  function update() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+    window.__flowP = p;
+    field.style.transform = 'translate3d(0,' + (-p * (field.offsetHeight - window.innerHeight)) + 'px,0)';
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+
+<script>
+(function () {
+  const cv = document.getElementById('heroDotWave');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const hero = document.documentElement;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, dpr = 1, cols = 0, rows = 0, visible = true, raf = 0;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = hero.clientWidth; H = hero.clientHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const gap = W < 640 ? 9 : 11;           // spacing between strands
+    cols = Math.ceil(W / gap) + 4;
+    rows = Math.ceil(H / 6) + 4;            // tight dot spacing along each strand
+  }
+
+  // height field: layered, domain-warped sines (smooth, looping-free flow)
+  function h(x, y, t) {
+    const u = x * 0.0042, v = y * 0.0042;
+    const a = Math.sin(u * 1.6 + t * 0.30 + Math.sin(v * 2.2 - t * 0.22));
+    const b = Math.sin(v * 1.4 - t * 0.20 + Math.sin(u * 2.4 + t * 0.17));
+    const c = Math.sin((u + v) * 2.6 + t * 0.12) * 0.35;
+    return a + b + c;
+  }
+
+  const LEVELS = 6;
+  function frame(ms) {
+    const t = ms * 0.001 + (window.__flowP || 0) * 9;   // waves evolve as you scroll
+    ctx.clearRect(0, 0, W, H);
+    const buckets = Array.from({ length: LEVELS }, () => []);
+    const gx = W / (cols - 4), gy = H / (rows - 4);
+    const amp = Math.min(W, 1200) * 0.045;
+    for (let i = 0; i < cols; i++) {
+      for (let j = 0; j < rows; j++) {
+        const bx = (i - 2) * gx, by = (j - 2) * gy;
+        const e = 14;
+        const h0 = h(bx, by, t);
+        const hx = h(bx + e, by, t), hy = h(bx, by + e, t);
+        const slope = Math.abs(hx - h0) + Math.abs(hy - h0);   // folds catch the light
+        const x = bx + h0 * amp, y = by + (hy - h0) * amp * 1.4;
+        let b = 0.16 + Math.pow(Math.min(slope * 3.2, 1), 1.6) * 0.84;
+        const k = Math.min(LEVELS - 1, (b * LEVELS) | 0);
+        buckets[k].push(x, y);
+      }
+    }
+    ctx.fillStyle = '#E5E4E2';
+    for (let k = 0; k < LEVELS; k++) {
+      const pts = buckets[k];
+      if (!pts.length) continue;
+      ctx.globalAlpha = 0.14 + (k / (LEVELS - 1)) * 0.86;
+      const r = 0.55 + (k / (LEVELS - 1)) * 0.65;
+      ctx.beginPath();
+      for (let n = 0; n < pts.length; n += 2) { ctx.moveTo(pts[n] + r, pts[n + 1]); ctx.arc(pts[n], pts[n + 1], r, 0, 6.2832); }
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    // tint the dots with the hero's own palette: cyan upper-right, burnt amber lower-left
+    ctx.globalCompositeOperation = 'source-atop';
+    const g = ctx.createLinearGradient(W, 0, 0, H);
+    g.addColorStop(0, 'rgba(0,160,180,.78)');
+    g.addColorStop(0.5, 'rgba(229,228,226,.10)');
+    g.addColorStop(1, 'rgba(210,82,22,.78)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  function loop(ms) { if (visible) frame(ms); raf = requestAnimationFrame(loop); }
+
+  resize();
+  window.addEventListener('resize', () => { resize(); if (reduce) frame(8000); });
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; });
+  if (reduce) frame(8000); else raf = requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

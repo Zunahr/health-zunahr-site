@@ -1,0 +1,20 @@
+<dialog class="contact-modal" id="contact-modal" aria-labelledby="modal-title">
+  <div class="contact-modal__inner">
+    {{brand.modalMark}}
+    <button class="contact-modal__close" type="button" aria-label="{{modal.close}}" data-close-modal>×</button>
+    <h2 id="modal-title">{{modal.title}}</h2>
+    <form id="contact-form">
+      <label for="contact-name">{{modal.nameLabel}}</label>
+      <input id="contact-name" name="name" autocomplete="name" required>
+      <label for="contact-phone">{{modal.phoneLabel}}</label>
+      <input id="contact-phone" name="phone" type="tel" autocomplete="tel" required>
+      <label for="contact-specialty">{{modal.specialtyLabel}}</label>
+      <input id="contact-specialty" name="specialty" placeholder="{{modal.specialtyPlaceholder}}" required>
+      <label for="contact-headache">{{modal.headacheLabel}}</label>
+      <textarea id="contact-headache" name="headache" rows="3" placeholder="{{modal.headachePlaceholder}}" required></textarea>
+      <button class="button button--primary" type="submit">{{modal.submit}}</button>
+      <p class="contact-modal__confirmation" id="modal-confirmation">{{modal.confirmation}}</p>
+      <p class="contact-modal__error" id="modal-error" role="status" hidden>{{modal.unavailable}}</p>
+    </form>
+  </div>
+</dialog>

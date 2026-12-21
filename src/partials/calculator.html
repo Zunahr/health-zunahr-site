@@ -1,0 +1,35 @@
+<section class="content-section calculator" id="calculator" aria-labelledby="calculator-title">
+  <div class="section-heading">
+    <p class="section-number">{{calculator.number}}</p>
+    <h2 id="calculator-title">{{calculator.title}}</h2>
+  </div>
+  <p class="calculator__description">{{calculator.description}}</p>
+  <p class="calculator__examples">{{calculator.exampleValues}}</p>
+  <div class="calculator__layout">
+    <div class="calculator__controls">
+      <div class="range-control">
+        <label for="patients-range">{{calculator.patientsLabel}}</label>
+        <output id="patients-output" for="patients-range">40</output>
+        <input id="patients-range" type="range" min="1" max="200" step="1" value="40">
+      </div>
+      <div class="range-control">
+        <label for="missed-range">{{calculator.missedLabel}}</label>
+        <output id="missed-output" for="missed-range">4</output>
+        <input id="missed-range" type="range" min="0" max="40" step="1" value="4">
+      </div>
+      <div class="range-control">
+        <label for="fee-range">{{calculator.feeLabel}}</label>
+        <output id="fee-output" for="fee-range">500</output>
+        <input id="fee-range" type="range" min="100" max="10000" step="100" value="500">
+      </div>
+    </div>
+    <div class="calculator__result" aria-live="polite">
+      <p class="calculator__result-label">{{calculator.monthlyLabel}}</p>
+      <p class="calculator__calculation" id="monthly-calculation">17.2 × 500</p>
+      <output class="calculator__amount" id="monthly-total">8,600</output>
+      <p class="calculator__unit">{{calculator.monthlyUnit}}</p>
+      <p class="calculator__formula">{{calculator.formula}}</p>
+    </div>
+  </div>
+  <p class="calculator__note">{{calculator.note}}</p>
+</section>

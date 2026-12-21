@@ -1,0 +1,17 @@
+@layer components {
+  .data-section {
+    padding-block: 104px 112px;
+    background: var(--graphite);
+  }
+  .data-section .section-heading { margin-bottom: 28px; }
+  .data-section__copy {
+    max-width: 850px;
+    padding-inline-start: 24px;
+    border-inline-start: 2px solid var(--cyan);
+    color: var(--text-muted);
+    font-size: clamp(20px, 2.5vw, 26px);
+  }
+  @media (max-width: 760px) {
+    .data-section { padding-block: 76px; }
+  }
+}

@@ -1,0 +1,23 @@
+# Removed claims from the visual reference
+
+The reference at `design/original/zunahr_doctors.original.html` is preserved
+read-only. Its visual design is retained in `site/index.html`; its claims,
+figures, named examples, and promises are not adopted. This register records
+the substance of the removed copy for review.
+
+| Reference area | Removed claims and examples |
+| --- | --- |
+| Title and hero | Claims about less administration, fuller schedules, leaving the clinic on time, keeping schedules full, after-hours coverage, booking inquiries, handling intake, insurance checks, reminders, billing follow-up, and giving doctors 14+ hours back each week. |
+| Hero metrics and ticker | 28-second replies; 3.4x more inquiries booked; 74% fewer missed visits; 14.6 hours saved weekly; waitlist refills; 99.99% uptime; HIPAA, BAA, SOC2, and EHR compatibility. |
+| Service module 1 | More new patients without marketing; converting searches and referrals; answering every inquiry in seconds by text, chat, or phone; building Google reviews; +42% new patients; booking in under 45 seconds. |
+| Service module 2 | Patients arriving with completed charts; collecting history, symptoms, photos, and consent forms; verifying insurance; drafting SOAP notes; 92% of forms completed before visits. |
+| Service module 3 | Reminder-driven attendance; matching cancellations to waitlists; refilling slots within minutes; 74% fewer missed visits; claims that cancelled slots cost nothing or are never wasted. |
+| Service module 4 | Faster payment; recovering claim revenue; checking ICD-10/CPT claims; texting payment links; six-month and annual recall reminders; a 3.1x patient-lifetime-value claim. |
+| Workflow demonstration | Fabricated patient inquiries, Google searches, insurance eligibility checks, symptoms and medical histories, SOAP notes, named patients/doctors, appointment dates and times, automatic bookings, cancellation handling, waitlist matching, patient reviews, payment collection, and recall events. Removed timings include 9:42 PM, 21 seconds, 38 seconds, 24 hours, 12 seconds, 3 minutes 40 seconds, 2 hours, 6 months, and 48 hours; also removed the 14-person waitlist, 5-star review, 91% payment claim, and $480 recovery figure. |
+| Calculator | Revenue uplift and recovery estimates; 25%, 76%, and 50-week assumptions; 684 hours/year; 17 clinic weeks; $284,440/year; $23,703/month; and all dollar-denominated visit fees. The replacement calculator is arithmetic from the visitor’s own values and makes no recovery promise. |
+| Specialty section | Specialty-specific clinical protocols, pre-op checklists, triage, procedure and recovery workflows, Instagram/search inquiries, deposits, automatic recalls, lab-result follow-up, membership onboarding, and recurring billing. |
+| Data and integration claims | HIPAA, SOC2, BAA, encryption, isolated environments, PHI handling, EHR compatibility, HL7/FHIR synchronization, and every named EHR/product logo (Athenahealth, DrChrono, Elation, Jane App, and Epic). |
+| CTA and form | A “practice audit,” a plan to recover patients or time, a promise to fix workflows live within 14 days, booked-audit confirmations, and claims that an email was sent. The replacement submits only by opening a WhatsApp link; the page stores nothing. |
+| Footer and language | “Inc.”, Source attribution, compliance/certification marks, product names, uptime claims, and unsupported company identifiers. |
+
+No removed claim is endorsed by this audit record.

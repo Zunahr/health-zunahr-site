@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "title": "Zunahr — Patient serials and follow-up",
+    "description": "A small team in Chattogram learning how doctors manage patient serials and follow-up.",
+    "ogLocale": "en_BD",
+    "fontPreload": "PlusJakartaSans-Latin-400.woff2"
+  },
+  "header": {
+    "homeAria": "Zunahr home",
+    "what": "What we do",
+    "how": "How we work",
+    "calculator": "Missed appointments",
+    "who": "Who we are",
+    "contact": "Contact",
+    "languageLabel": "বাংলা",
+    "languageAria": "Read this page in Bangla",
+    "logoAlt": "Zunahr"
+  },
+  "hero": {
+    "eyebrow": "A small team in Chattogram",
+    "headline": "Patient serials and follow-up, made simple.",
+    "support": "We are learning how doctors manage patient serials and follow-up, and working with them on the one thing that costs the most time.",
+    "cta": "Talk to us on WhatsApp",
+    "secondaryCta": "What do missed appointments cost me?",
+    "stepsAria": "How we start",
+    "step1Num": "01",
+    "step2Num": "02",
+    "step3Num": "03",
+    "step1": "Listen",
+    "step2": "Find one task",
+    "step3": "Agree in writing",
+    "markAlt": "Zunahr mark"
+  },
+  "what": {
+    "number": "01",
+    "title": "What we do",
+    "serialsTitle": "Serials",
+    "serialsCopy": "We listen to how your chamber handles patient serials.",
+    "followupTitle": "Follow-up",
+    "followupCopy": "We find the one follow-up task that costs you the most time.",
+    "fixTitle": "One fix, in writing",
+    "fixCopy": "We work with you on that one thing, free for a trial period agreed in writing, without medical details."
+  },
+  "how": {
+    "number": "02",
+    "title": "How we work",
+    "copy": "We begin by listening. Together, we choose one task and write down what the trial includes."
+  },
+  "calculator": {
+    "number": "03",
+    "title": "What do missed appointments cost you?",
+    "description": "Use your own figures to see the arithmetic for missed visits.",
+    "patientsLabel": "Patients per week",
+    "missedLabel": "Missed appointments per week",
+    "feeLabel": "Fee per visit (BDT)",
+    "exampleValues": "Example values, change them",
+    "monthlyLabel": "Missed appointments per month × fee",
+    "monthlyUnit": "BDT / month",
+    "formula": "Based on 4.3 weeks per month.",
+    "note": "This is arithmetic on your own numbers. It does not promise what we can recover."
+  },
+  "privacy": {
+    "number": "04",
+    "title": "How we handle patient data",
+    "copy": "Only with the doctor's written permission, we use appointment times and phone numbers. We never use medical details, and we do not sell data."
+  },
+  "who": {
+    "title": "Who we are",
+    "rolePlaceholder": "[Role]"
+  },
+  "contact": {
+    "number": "05",
+    "title": "Book a free 15-minute conversation",
+    "cta": "Start a conversation",
+    "phoneLabel": "Phone",
+    "whatsappLabel": "WhatsApp",
+    "emailLabel": "Email",
+    "registrationLabel": "Registration"
+  },
+  "modal": {
+    "title": "A conversation with Zunahr",
+    "nameLabel": "Name",
+    "phoneLabel": "Phone or WhatsApp",
+    "specialtyLabel": "Specialty",
+    "specialtyPlaceholder": "Your specialty",
+    "headacheLabel": "Biggest headache",
+    "headachePlaceholder": "What takes the most time?",
+    "submit": "Continue to WhatsApp",
+    "close": "Close",
+    "confirmation": "This opens WhatsApp with your message. Nothing is stored on this site.",
+    "unavailable": "The WhatsApp contact link is still a placeholder. Please contact the team directly."
+  },
+  "footer": {
+    "copyright": "© 2026 Zunahr · doctor.zunahr.com · Chattogram, Bangladesh",
+    "logoAlt": "Zunahr"
+  }
+}

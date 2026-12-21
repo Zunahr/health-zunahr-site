@@ -1,0 +1,30 @@
+@layer components {
+  .button {
+    min-height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+  }
+  .button:hover { transform: translateY(-1px); }
+  .button--primary { background: var(--paper); color: var(--black); }
+  .button--primary:hover { background: #ffffff; }
+  .button--quiet {
+    border-color: var(--line);
+    background: rgba(0, 0, 0, .28);
+    color: var(--text);
+  }
+  .button--quiet:hover { border-color: var(--cyan-light); }
+  @media (max-width: 560px) {
+    .button { width: 100%; }
+  }
+}

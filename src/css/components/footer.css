@@ -1,0 +1,38 @@
+@layer components {
+  .contact-section {
+    padding-block: 104px 88px;
+    background: var(--graphite);
+  }
+  .contact-section .section-heading { margin-bottom: 32px; }
+  .contact-section > .button { min-width: 260px; }
+  .contact-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 48px;
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .contact-details div { min-width: 140px; }
+  .contact-details dt { color: var(--text-muted); font-size: 15px; font-weight: 600; }
+  .contact-details dd { overflow-wrap: anywhere; }
+  .site-footer { background: var(--black); }
+  .site-footer__inner {
+    min-height: 112px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+  }
+  .site-footer__logo { height: 24px; }
+  .site-footer p { color: var(--text-muted); font-size: 15px; }
+  .site-footer__inner > p + p { color: var(--text-muted); font-size: 15px; }
+  @media (max-width: 760px) {
+    .contact-section { padding-block: 76px 64px; }
+    .contact-section > .button { width: 100%; }
+    .contact-details { gap: 18px 28px; margin-top: 40px; }
+    .site-footer__inner { align-items: flex-start; flex-direction: column; padding-block: 28px; }
+  }
+}
