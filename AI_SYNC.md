@@ -4,11 +4,11 @@ Last updated: 2026-12-21
 
 ## Current stage
 
-**Stage S1 — English copy only.** The hero, “What we help,” “How we work,”
-calculator, contact/modal, and footer increments are complete in
-`site/index.html`; no layout, style, element, class, or Bangla copy changed.
-Continue with metadata. Commit and push each increment on `s1-words` only.
-Decisions D1–D4 are set; D5–D6 remain deferred.
+**Stage S1 — English copy only.** The English copy increments and the final
+wording fixes are complete in `site/index.html`; no layout, style, element,
+class, or Bangla copy changed. Text, claim, class-list, and protected-hash
+checks passed. Commit and push only `s1-words`; do not start S2. Decisions
+D1–D4 are set; D5–D6 remain deferred.
 
 ## Authority and audit report
 
@@ -29,7 +29,7 @@ Decisions D1–D4 are set; D5–D6 remain deferred.
   `16d3ab70b4cbb2bd9229698090ad19a3c9b38bae3e4d9f304c43c11cc2a97c56`.
   It exactly matches the untouched founder download in Downloads.
 - Working copy: `site/index.html`, SHA-256
-  `db9bbffcabd38cd31984f62da1587a6a84b5b223e83e7075550966b4cd191047`.
+  `1bc0ac8ac0cfa7e14326499f95a06b6c23416df4e2b1fecb56b0f6c0517fe4b1`.
 - Ordered class attributes: 273 in each file and identical; newline-joined list
   SHA-256
   `814cb2de16ee74d5ec03bc6c5cb586a853552c9e910fc5d665fc82c83b2f82c3`.
@@ -44,7 +44,9 @@ Decisions D1–D4 are set; D5–D6 remain deferred.
 - Hero: supporting sentence now matches D2; unsupported data-handling phrases
   in the hero have been removed; visible domain text is now `health.zunahr.com`.
 - What we help: retained all four cards while removing the unsupported “free
-  trial” and data-handling statements from these cards.
+  trial” and data-handling statements. The four cards now distinguish listening
+  to the current process, finding one real bottleneck, a free conversation and
+  written proposal, and a focused fix only if the doctor agrees.
 - How we work: kept the tabs and workflow renderer while replacing the English
   medical-data and free-trial statements with process descriptions.
 - Calculator: preserved all sliders and formula; the output labels refer to
@@ -55,10 +57,23 @@ Decisions D1–D4 are set; D5–D6 remain deferred.
   contact copy and removed English data-handling claims. The existing email
   field is included in the WhatsApp message; no email reply is promised. The
   email link and required email field remain structural issues. Bangla has not
-  been changed.
+  been changed. The warning appears in the contact paragraph:
+  “Please do not send any private patient data.”
 - Footer: visible domain text now uses `health.zunahr.com`; “No-shows” was
   replaced with “Missed appointments.” The Bangla dictionary still contains
   old source keys and will be addressed only in S2.
+- Metadata: title is `Zunahr | Patient serials and follow-up`; description
+  uses the approved D2 sentence. No metadata tags were added.
+- Final browser check: the four “What we help” cards render as distinct steps;
+  the exact private-patient-data warning is in the contact paragraph. The
+  visible English content across all three workflow tabs had no matches for
+  the forbidden terms, compliance/medical-system terms, percentages,
+  testimonials/awards/certificates, or dollar/seconds/hours claims. At 390px
+  and 1280px, scroll width equals client width.
+- Frozen invariants: 273 ordered class attributes still hash to
+  `814cb2de16ee74d5ec03bc6c5cb586a853552c9e910fc5d665fc82c83b2f82c3`;
+  protected original hash remains
+  `16d3ab70b4cbb2bd9229698090ad19a3c9b38bae3e4d9f304c43c11cc2a97c56`.
 - Screenshot diagnosis: with reduced motion, fonts loaded, scroll reset,
   scrollbar hidden, and the dot-wave pinned, normal recaptures differed by
   0.878510% at 390px and 0% at 1280px. A comparison-only style that also hides
@@ -67,6 +82,11 @@ Decisions D1–D4 are set; D5–D6 remain deferred.
   widths/client widths 390/390 and 1280/1280, and `scrollY=0`. Use this same
   comparison-only style for baseline and after screenshots; it is not a source
   change.
+- Final S1 text-masked screenshot comparison is not verified. Integrated
+  browser full-page captures reset or changed the requested viewport width
+  (including 390px requests producing 375px/1024px output), so those captures
+  cannot support a valid baseline comparison. Do not claim the 0.5% threshold
+  passed.
 - Baseline screenshots are in ignored `screenshots/s1/`, including
   `original-static-390-a.png` and `original-static-1280-a.png`. Separate
   full-design captures remain in `original-stable-*.png`.
@@ -94,8 +114,8 @@ Decisions D1–D4 are set; D5–D6 remain deferred.
 
 | Area | Existing state (from earlier adaptation; not changed in S0) | S0 finding |
 | --- | --- | --- |
-| Copy and claims | Old reference claims were replaced in `site/index.html`; `REMOVED_CLAIMS.md` records removed categories. | The untouched reference still contains prohibited claims. Current copy passes scanned forbidden-word patterns, but “free trial” and privacy statements need verification. |
-| Design | Frozen copy retains 273 original class attributes, styles, SVG paths, and element order. | Design invariants match; baseline/after pixel threshold does not. |
+| Copy and claims | S1 English copy is updated in `site/index.html`; `REMOVED_CLAIMS.md` records removed categories. | The untouched reference still contains prohibited claims. S1 visible-English checks pass; Bangla remains unreviewed for S2. |
+| Design | Frozen copy retains 273 original class attributes, styles, SVG paths, and element order. | Class/order invariants match. S0 pixel check failed; final S1 text-masked comparison remains unverified because capture widths were inconsistent. |
 | Routes and build | `build.mjs` builds `dist/` at `/` and `/bn/`; `dev.mjs` serves `dist`, not `site/index.html`. | Separate locale routes conflict with v3 stage sequencing; do not reconcile until decisions/plan stage authorize it. |
 | Styling/assets | Generated branch uses handwritten CSS and local WOFF2/images. Frozen copy still uses Tailwind CDN and Google Fonts. | Two parallel implementations exist; v3 is authoritative for stages, not the older README. |
 | Contact | Frozen-copy modal has name/email/select fields, then opens WhatsApp; generated copy has name/phone/free-text fields and WhatsApp submit. | No backend submit found. Email and WhatsApp values remain placeholders; contact UX differs between copies. |
@@ -124,7 +144,7 @@ Decisions D1–D4 are set; D5–D6 remain deferred.
 
 | ID | Response | Status/evidence |
 | --- | --- | --- |
-| D1 | `health.zunahr.com` | Decided. Visible English domain text is updated in the hero and footer; metadata is the remaining S1 increment. |
+| D1 | `health.zunahr.com` | Decided. Visible English domain text is updated in the hero and footer. |
 | D2 | Exact headline/supporting copy provided by user | Decided. Hero supporting sentence changed in S1. |
 | D3 | Do not show a price | Decided. |
 | D4 | WhatsApp only | Decided. The text-only scope cannot remove the existing email link or required email field; flag these structural issues. |
@@ -133,12 +153,10 @@ Decisions D1–D4 are set; D5–D6 remain deferred.
 
 ## Next step
 
-Continue the metadata increment in `site/index.html` only. Update the title
-and description with truthful English copy and the decided domain; do not add
-metadata tags or change structure. Update this file and `REMOVED_CLAIMS.md`,
-verify the ordered class-list SHA, then commit and push this increment to
-`origin/s1-words`. Do not start Bangla, change structure/styles, or touch
-build/generated files.
+Commit and push the final copy/docs increment to `origin/s1-words`. The
+text-masked screenshot comparison remains unverified as noted above; do not
+claim a pass. Do not start Bangla or performance work, change structure/styles,
+or touch build/generated files.
 
 ## Exact commands for the next session
 
@@ -150,6 +168,5 @@ git status --short --branch
 git log -3 --oneline --decorate
 ```
 
-The branch is `s1-words`. Edit only the current S1 text increment, update
-`AI_SYNC.md` and `REMOVED_CLAIMS.md`, run the text/class/hash checks, commit,
-then `git push origin s1-words`. Do not run performance work or start S2.
+The branch is `s1-words`. Finish the final S1 checks, then commit and push
+only this branch. Do not start performance work or S2.
