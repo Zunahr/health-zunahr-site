@@ -5,10 +5,10 @@ Last updated: 2026-12-21
 ## Current stage
 
 **Stage S0, Step 1 — read-only audit: complete. STOP here.** D1–D4 responses
-have been received; D5–D6 are deferred. The user explicitly said not to start
-S1, so S1 remains unstarted. No build, source edit, move, formatting, or
-deletion was performed in this S0 step. Only `CURRENT_STATE.md` was created and
-this handoff file was updated.
+have been received; D5–D6 are deferred. S1 remains unstarted. The local Git
+baseline is committed and tagged; the working tree is waiting for remote push
+by Mashhud. No build, source edit, move, formatting, or deletion was performed
+for this Git setup task.
 
 ## Authority and audit report
 
@@ -37,6 +37,20 @@ this handoff file was updated.
 - Do not confuse the previous text adaptation with S0: the existing adapted
   copy is unchanged during this audit. Its text-masked screenshot comparison
   failed the 0.5% target (observed range 33.6763%–50.0036%).
+
+## Local Git baseline
+
+- Repository initialized locally on branch `main`.
+- Baseline commit: `6ce5128a47b6cb83ea442f5c56b21eb4ff1a63ff`
+  (`S0 baseline: project exactly as audited 2026-12-21`).
+- Tag: `s0-baseline`, pointing to the baseline commit above.
+- The protected original is included in the baseline commit.
+- `screenshots/` measured 87 MB and is excluded by `.gitignore`; no screenshot
+  files were committed. `.gitignore` contains `node_modules/`, `.DS_Store`,
+  `*.log`, and `screenshots/`.
+- Status: **waiting for remote push by Mashhud**. No remote was configured and
+  no push was attempted.
+- This file update is intended as the second commit after the baseline.
 
 ## What changed from the reference / current project state
 
@@ -69,7 +83,7 @@ this handoff file was updated.
 
 | ID | Response | Status/evidence |
 | --- | --- | --- |
-| D1 | `health.zunahr.com` | Decided. Existing source still uses `doctor.zunahr.com`; no migration performed. Git metadata is absent, so the plan's one-commit requirement cannot currently be met. |
+| D1 | `health.zunahr.com` | Decided. Existing source still uses `doctor.zunahr.com`; no migration performed. Git now exists locally; domain migration still awaits S1 authorization. |
 | D2 | Accept plan default hero copy | Decided. Existing supporting copy has not been changed. |
 | D3 | Do not show a price | Decided. |
 | D4 | WhatsApp only | Decided. Existing UI has not been changed. |
@@ -78,10 +92,10 @@ this handoff file was updated.
 
 ## Next step — not started
 
-Do not start S1. The user explicitly prohibited it. D5–D6 remain deferred, and
-the current project still needs a real Git repository before the plan's
-single-commit domain migration can be performed. Wait for a new explicit
-instruction before changing source or build output.
+Do not start S1. The user explicitly prohibited it. D5–D6 remain deferred.
+The local S0 baseline is committed and tagged; domain migration still awaits
+S1 authorization. Wait for a new explicit instruction before changing source
+or build output.
 
 ## Exact commands for the next session
 
@@ -92,5 +106,6 @@ sha256sum design/original/zunahr_doctors.original.html site/index.html
 git status --short --branch
 ```
 
-Git commands currently fail because this directory is not a Git repository.
+Use `git status --short --branch` to confirm the tree is clean. Push is
+intentionally not configured or run; wait for Mashhud to set a remote and push.
 Do not run a build or edit source while S1 is prohibited.
