@@ -5,9 +5,9 @@ Last updated: 2026-12-21
 ## Current stage
 
 **Stage S1 — English copy only.** The hero, “What we help,” “How we work,”
-calculator, and contact/modal increments are complete in `site/index.html`; no
-layout, style, element, class, or Bangla copy changed. Continue with footer
-and metadata. Commit and push each increment on `s1-words` only.
+calculator, contact/modal, and footer increments are complete in
+`site/index.html`; no layout, style, element, class, or Bangla copy changed.
+Continue with metadata. Commit and push each increment on `s1-words` only.
 Decisions D1–D4 are set; D5–D6 remain deferred.
 
 ## Authority and audit report
@@ -29,7 +29,7 @@ Decisions D1–D4 are set; D5–D6 remain deferred.
   `16d3ab70b4cbb2bd9229698090ad19a3c9b38bae3e4d9f304c43c11cc2a97c56`.
   It exactly matches the untouched founder download in Downloads.
 - Working copy: `site/index.html`, SHA-256
-  `a6e4e6cae2472514bb1afcb4ed530576fc07aa80947dd70d805bfb6dd61af50e`.
+  `db9bbffcabd38cd31984f62da1587a6a84b5b223e83e7075550966b4cd191047`.
 - Ordered class attributes: 273 in each file and identical; newline-joined list
   SHA-256
   `814cb2de16ee74d5ec03bc6c5cb586a853552c9e910fc5d665fc82c83b2f82c3`.
@@ -56,6 +56,9 @@ Decisions D1–D4 are set; D5–D6 remain deferred.
   field is included in the WhatsApp message; no email reply is promised. The
   email link and required email field remain structural issues. Bangla has not
   been changed.
+- Footer: visible domain text now uses `health.zunahr.com`; “No-shows” was
+  replaced with “Missed appointments.” The Bangla dictionary still contains
+  old source keys and will be addressed only in S2.
 - Screenshot diagnosis: with reduced motion, fonts loaded, scroll reset,
   scrollbar hidden, and the dot-wave pinned, normal recaptures differed by
   0.878510% at 390px and 0% at 1280px. A comparison-only style that also hides
@@ -101,13 +104,15 @@ Decisions D1–D4 are set; D5–D6 remain deferred.
 
 ## Still placeholder or unverified
 
-- D1 implementation: user selected `health.zunahr.com`; existing files still
-  use `doctor.zunahr.com` because no source migration was authorized.
+- D1 implementation: visible English domain text in `site/index.html` now
+  uses `health.zunahr.com`. Other files and the unchanged Bangla dictionary
+  have not been migrated in this English-only stage.
 - WhatsApp/phone and email are `[placeholder]`; no values may be invented.
 - Founder roles, bios and photos are absent; generated copy exposes `[Role]` /
   `[ভূমিকা]` placeholders.
-- “Free for a trial period” / “free trial” is present but not established by
-  the plan. D3 describes a free conversation followed by a written proposal.
+- The unchanged Bangla dictionary contains pre-S1 trial and privacy wording;
+  it remains unreviewed and must be addressed in S2. English copy now describes
+  a free first conversation and possible written proposal.
 - D6 remains deferred. English copy now has only the required private-data
   warning; Bangla privacy statements remain unchanged because this is S1
   English-only.
@@ -119,7 +124,7 @@ Decisions D1–D4 are set; D5–D6 remain deferred.
 
 | ID | Response | Status/evidence |
 | --- | --- | --- |
-| D1 | `health.zunahr.com` | Decided. Hero domain text changed; footer domain and metadata remain for later S1 increments. |
+| D1 | `health.zunahr.com` | Decided. Visible English domain text is updated in the hero and footer; metadata is the remaining S1 increment. |
 | D2 | Exact headline/supporting copy provided by user | Decided. Hero supporting sentence changed in S1. |
 | D3 | Do not show a price | Decided. |
 | D4 | WhatsApp only | Decided. The text-only scope cannot remove the existing email link or required email field; flag these structural issues. |
@@ -128,11 +133,12 @@ Decisions D1–D4 are set; D5–D6 remain deferred.
 
 ## Next step
 
-Continue the footer increment in `site/index.html` only. Set the visible
-domain to `health.zunahr.com`, remove the outdated `No-shows` labels, and make
-no other claim. Update this file and `REMOVED_CLAIMS.md`, verify the ordered
-class-list SHA, then commit and push this increment to `origin/s1-words`. Do
-not start Bangla, change structure/styles, or touch build/generated files.
+Continue the metadata increment in `site/index.html` only. Update the title
+and description with truthful English copy and the decided domain; do not add
+metadata tags or change structure. Update this file and `REMOVED_CLAIMS.md`,
+verify the ordered class-list SHA, then commit and push this increment to
+`origin/s1-words`. Do not start Bangla, change structure/styles, or touch
+build/generated files.
 
 ## Exact commands for the next session
 
