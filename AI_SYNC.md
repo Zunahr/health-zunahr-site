@@ -4,9 +4,9 @@ Last updated: 2026-12-21
 
 ## Current stage
 
-**Stage S1 — English copy only.** The hero, “What we help,” “How we work,” and
-calculator increments are complete in `site/index.html`; no layout, style,
-element, class, or Bangla copy changed. Continue with contact/modal, footer,
+**Stage S1 — English copy only.** The hero, “What we help,” “How we work,”
+calculator, and contact/modal increments are complete in `site/index.html`; no
+layout, style, element, class, or Bangla copy changed. Continue with footer
 and metadata. Commit and push each increment on `s1-words` only.
 Decisions D1–D4 are set; D5–D6 remain deferred.
 
@@ -29,7 +29,7 @@ Decisions D1–D4 are set; D5–D6 remain deferred.
   `16d3ab70b4cbb2bd9229698090ad19a3c9b38bae3e4d9f304c43c11cc2a97c56`.
   It exactly matches the untouched founder download in Downloads.
 - Working copy: `site/index.html`, SHA-256
-  `bf61a9c89c40cefe69a0a919c96af7d1fb997637229ddd52fa4d865b4ed8879f`.
+  `a6e4e6cae2472514bb1afcb4ed530576fc07aa80947dd70d805bfb6dd61af50e`.
 - Ordered class attributes: 273 in each file and identical; newline-joined list
   SHA-256
   `814cb2de16ee74d5ec03bc6c5cb586a853552c9e910fc5d665fc82c83b2f82c3`.
@@ -51,6 +51,11 @@ Decisions D1–D4 are set; D5–D6 remain deferred.
   the doctor's own inputs and state that no recovery is promised. The BDT
   missed-appointment values are still revenue-like figures and are flagged for
   founder review; no uplift or forecast claim is made.
+- Contact/privacy: added the required private-patient-data warning in existing
+  contact copy and removed English data-handling claims. The existing email
+  field is included in the WhatsApp message; no email reply is promised. The
+  email link and required email field remain structural issues. Bangla has not
+  been changed.
 - Screenshot diagnosis: with reduced motion, fonts loaded, scroll reset,
   scrollbar hidden, and the dot-wave pinned, normal recaptures differed by
   0.878510% at 390px and 0% at 1280px. A comparison-only style that also hides
@@ -103,8 +108,9 @@ Decisions D1–D4 are set; D5–D6 remain deferred.
   `[ভূমিকা]` placeholders.
 - “Free for a trial period” / “free trial” is present but not established by
   the plan. D3 describes a free conversation followed by a written proposal.
-- Data handling/legal statements need founder verification (D6). The required
-  private-patient-data reminder is absent.
+- D6 remains deferred. English copy now has only the required private-data
+  warning; Bangla privacy statements remain unchanged because this is S1
+  English-only.
 - Bangla copy is draft; `REVIEW.md` has 202 entries awaiting native review.
 - Live DNS, HTTPS, redirects, console-level browser errors, and recovery of
   serial-slip/old-font files cannot be confirmed.
@@ -122,13 +128,11 @@ Decisions D1–D4 are set; D5–D6 remain deferred.
 
 ## Next step
 
-Continue the contact/modal increment in `site/index.html` only. Keep the
-existing form structure and WhatsApp submit behavior; remove unverified
-data-handling claims, add the required private-data warning in an existing text
-slot, and make no promise of email replies. Update this file and
-`REMOVED_CLAIMS.md`, verify the ordered class-list SHA, then commit and push
-this increment to `origin/s1-words`. Do not start Bangla, change
-structure/styles, or touch build/generated files.
+Continue the footer increment in `site/index.html` only. Set the visible
+domain to `health.zunahr.com`, remove the outdated `No-shows` labels, and make
+no other claim. Update this file and `REMOVED_CLAIMS.md`, verify the ordered
+class-list SHA, then commit and push this increment to `origin/s1-words`. Do
+not start Bangla, change structure/styles, or touch build/generated files.
 
 ## Exact commands for the next session
 
