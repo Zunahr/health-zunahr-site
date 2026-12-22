@@ -33,6 +33,8 @@ export async function makePage({ root, locale, route, text, site, cssName, asset
     homeUrl: locale === "bn" ? "/bn/" : "/",
     switchUrl: locale === "en" ? "/bn/" : "/",
     switchLang: locale === "en" ? "bn" : "en",
+    enCurrent: raw(locale === "en" ? 'aria-current="page"' : ""),
+    bnCurrent: raw(locale === "bn" ? 'aria-current="page"' : ""),
   };
   const assetUrl = (file) => `${base}assets/${file}`;
   const sourcesFor = (files) => files.map(([file, width]) => `${assetUrl(file)} ${width}w`).join(", ");
@@ -43,7 +45,7 @@ export async function makePage({ root, locale, route, text, site, cssName, asset
   const whatsappNumber = String(site.whatsapp || "").replace(/\D/g, "");
   const whatsappAction = /^\d{8,15}$/.test(whatsappNumber)
     ? `<a class="button button--primary" href="https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text.contact.whatsappMessage)}" target="_blank" rel="noopener noreferrer">${escapeHtml(text.contact.whatsappCta)}</a>`
-    : `<p class="contact-unavailable">${escapeHtml(text.contact.copy)}</p>`;
+    : `<button class="button button-primary button-disabled" type="button" disabled aria-disabled="true">${escapeHtml(text.contact.whatsappCta)}</button>`;
   const context = {
     ...text,
     page,
@@ -52,11 +54,15 @@ export async function makePage({ root, locale, route, text, site, cssName, asset
       header: raw(imageTag(assets.wordmarks, "site-header__logo", text.header.logoAlt, "160px")),
       footer: raw(imageTag(assets.wordmarks, "site-footer__logo", text.footer.logoAlt, "140px")),
       mark: raw(imageTag(assets.marks, "hero__mark", text.hero.markAlt, "74px")),
+      navMark: raw(imageTag(assets.marks, "chrome-z-mark", text.footer.logoAlt, "38px")),
+      contactMark: raw(imageTag(assets.marks, "chrome-z-mark contact-mark", text.footer.logoAlt, "80px")),
+      footerMark: raw(imageTag(assets.marks, "chrome-z-mark", text.footer.logoAlt, "34px")),
     },
     contact: { ...text.contact, action: raw(whatsappAction) },
     build: {
       cssPath: `${base}assets/`, cssName,
       jsPath: `${base}assets/app.js`,
+      markPath: `${base}${assets.marks[0]?.[0] ? `assets/${assets.marks[0][0]}` : "assets/img/mark/zunahr-mark-128.webp"}`,
       manifestPath: `${base}site.webmanifest`,
     },
     head: {
@@ -69,8 +75,8 @@ export async function makePage({ root, locale, route, text, site, cssName, asset
       structuredData: raw(`<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: site.name, url: `https://${site.domain}/`, logo: `https://${site.domain}/assets/img/wordmark/zunahr-wordmark-960.webp` })}</script>`),
     },
   };
-  const names = ["head.html", "header.html", "hero.html", "what.html", "how.html", "who.html", "contact.html", "footer.html"];
+  const names = ["head.html", "background.html", "header.html", "hero.html", "what.html", "how.html", "who.html", "contact.html", "footer.html"];
   const parts = await Promise.all(names.map((file) => renderPartial(root, file, context)));
-  const [head, header, hero, what, how, who, contact, footer] = parts;
-  return `<!doctype html>\n<html lang="${context.head.lang}">\n${head}\n<body>\n${header}\n<main id="main-content">\n${hero}\n${what}\n${how}\n${who}\n${contact}\n</main>\n${footer}\n</body>\n</html>\n`;
+  const [head, background, header, hero, what, how, who, contact, footer] = parts;
+  return `<!doctype html>\n<html lang="${context.head.lang}">\n${head}\n<body>\n${background}\n${header}\n<main id="main-content">\n${hero}\n${what}\n${how}\n${who}\n</main>\n${contact}\n${footer}\n</body>\n</html>\n`;
 }

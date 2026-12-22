@@ -1,1 +1,11 @@
-<section class="content-section who-section" id="about" aria-labelledby="about-title"><div class="section-heading"><p class="section-number">{{who.number}}</p><h2 id="about-title">{{who.title}}</h2></div><p>{{who.copy}}</p></section>
+<section id="architecture" class="reference-section context-section" aria-labelledby="context-title">
+  <div class="section-shell">
+    <div class="context-lead scrim"><span class="section-pill">{{context.number}} // {{context.kicker}}</span><h2 id="context-title">{{context.title}}</h2><p>{{context.copy}}</p></div>
+    <div class="context-grid">
+      <article><span>{{context.card1Label}}</span><h3>{{context.card1Title}}</h3><p>{{context.card1Copy}}</p></article>
+      <article><span>{{context.card2Label}}</span><h3>{{context.card2Title}}</h3><p>{{context.card2Copy}}</p></article>
+      <article><span>{{context.card3Label}}</span><h3>{{context.card3Title}}</h3><p>{{context.card3Copy}}</p></article>
+      <aside class="trust-banner" id="privacy"><div class="trust-copy"><div><i aria-hidden="true"></i><span>{{privacy.kicker}}</span></div><h3>{{privacy.title}}</h3><p>{{privacy.copy}}</p></div><div class="trust-tags"><span>{{privacy.tag1}}</span><span>{{privacy.tag2}}</span><span>{{privacy.tag3}}</span></div></aside>
+    </div>
+  </div>
+</section>

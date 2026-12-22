@@ -1,1 +1,25 @@
-<section class="hero" aria-labelledby="hero-title"><div class="hero__grain" aria-hidden="true"></div><div class="hero__inner"><div class="hero__copy"><p class="eyebrow">{{hero.eyebrow}}</p><h1 id="hero-title">{{hero.headline}}</h1><p class="hero__support">{{hero.support}}</p><div class="hero__actions"><a class="button button--primary" href="#contact">{{hero.cta}}</a></div></div><ol class="hero-steps" aria-label="{{hero.stepsAria}}"><li>{{hero.step1}}</li><li>{{hero.step2}}</li><li>{{hero.step3}}</li><li>{{hero.step4}}</li></ol>{{brand.mark}}</div></section>
+<section id="top" class="hero" aria-labelledby="hero-title">
+  <div class="hero-grain"></div>
+  <div class="hero-telemetry shell">
+    <div><strong>{{hero.micro1Title}}</strong><span>{{hero.micro1Copy}}</span></div>
+    <div><strong>{{hero.micro2Title}}</strong><span>{{hero.micro2Copy}}</span></div>
+    <div><strong>{{hero.micro3Title}}</strong><span>{{hero.micro3Copy}}</span></div>
+  </div>
+  <div class="hero-editorial shell">
+    <div class="hero-copy scrim">
+      <div class="hero-kicker"><span>{{hero.kicker1}}</span><b aria-hidden="true">|</b><span>{{hero.kicker2}}</span></div>
+      <h1 id="hero-title">{{hero.headline}}</h1>
+      <div class="hero-support"><img src="{{build.markPath}}" alt="" aria-hidden="true"><p>{{hero.support}}</p></div>
+      <div class="hero-actions"><a href="#modules" class="button button-primary">{{hero.primaryCta}} <span aria-hidden="true">→</span></a><a href="#workflow-engine" class="button button-quiet">{{hero.secondaryCta}} <span aria-hidden="true">↘</span></a></div>
+    </div>
+    <aside class="hero-dashboard" aria-label="{{hero.panelAria}}">
+      <div class="dashboard-heading"><span>{{hero.panelTitle}}</span><span class="dashboard-badge">{{hero.panelBadge}}</span></div>
+      <div class="dashboard-grid">
+        <div><span>{{hero.tile1Label}}</span><strong>{{hero.tile1Value}}</strong><small>{{hero.tile1Note}}</small></div>
+        <div><span>{{hero.tile2Label}}</span><strong>{{hero.tile2Value}}</strong><small>{{hero.tile2Note}}</small></div>
+      </div>
+      <div class="dashboard-foot"><div><span>{{hero.panelFootLabel}}</span><strong>{{hero.panelFootValue}}</strong></div><span class="dashboard-mark">Z</span></div>
+    </aside>
+  </div>
+  <div class="hero-wordmark shell"><div class="wordmark-rule"><span>ZUNAHR</span></div><div class="hero-coordinate"><span>{{hero.coordinate}}</span><div>{{hero.coordinatePill}}</div><span>{{hero.coordinateRight}}</span></div></div>
+</section>

@@ -1,1 +1,21 @@
-<section class="content-section how-section" id="process" aria-labelledby="process-title"><div class="section-heading"><p class="section-number">{{how.number}}</p><h2 id="process-title">{{how.title}}</h2></div><ol class="process-grid"><li><span>{{how.step1Label}}</span><h3>{{how.step1Title}}</h3><p>{{how.step1Copy}}</p></li><li><span>{{how.step2Label}}</span><h3>{{how.step2Title}}</h3><p>{{how.step2Copy}}</p></li><li><span>{{how.step3Label}}</span><h3>{{how.step3Title}}</h3><p>{{how.step3Copy}}</p></li><li><span>{{how.step4Label}}</span><h3>{{how.step4Title}}</h3><p>{{how.step4Copy}}</p></li></ol></section>
+<section id="workflow-engine" class="reference-section process-section" aria-labelledby="workflow-title">
+  <div class="section-shell process-stack">
+    <div class="process-heading scrim"><div><span class="section-kicker">{{workflow.number}} // {{workflow.kicker}}</span><h2 id="workflow-title">{{workflow.title}}</h2></div><div class="workflow-labels" aria-label="{{workflow.panelAria}}"><span>{{workflow.label1}}</span><span>{{workflow.label2}}</span><span>{{workflow.label3}}</span></div></div>
+    <div class="workflow-console">
+      <div class="console-top"><span><i aria-hidden="true"></i>{{workflow.consoleTitle}}</span><span class="console-state">{{workflow.consoleBadge}}</span></div>
+      <div class="workflow-steps">
+        <article><div><span>{{workflow.step1Number}}</span><span>{{workflow.step1Time}}</span></div><h3>{{workflow.step1Title}}</h3><p>{{workflow.step1Copy}}</p></article>
+        <article><div><span>{{workflow.step2Number}}</span><span>{{workflow.step2Time}}</span></div><h3>{{workflow.step2Title}}</h3><p>{{workflow.step2Copy}}</p></article>
+        <article><div><span>{{workflow.step3Number}}</span><span>{{workflow.step3Time}}</span></div><h3>{{workflow.step3Title}}</h3><p>{{workflow.step3Copy}}</p></article>
+      </div>
+    </div>
+    <section id="roi-simulator" class="consideration-card" aria-labelledby="consider-title">
+      <div class="consideration-inner">
+        <div class="consideration-copy"><span class="section-kicker">{{consideration.number}} // {{consideration.kicker}}</span><h3 id="consider-title">{{consideration.title}}</h3><p>{{consideration.copy}}</p>
+          <div class="consider-list"><div><span>{{consideration.question1Label}}</span><strong>{{consideration.question1}}</strong></div><div><span>{{consideration.question2Label}}</span><strong>{{consideration.question2}}</strong></div><div><span>{{consideration.question3Label}}</span><strong>{{consideration.question3}}</strong></div></div>
+        </div>
+        <div class="consideration-side"><div class="scope-feature"><span>{{consideration.sideLabel}}</span><strong>{{consideration.sideTitle}}</strong><p>{{consideration.sideCopy}}</p></div><div class="scope-pair"><div><span>{{consideration.pair1Label}}</span><strong>{{consideration.pair1}}</strong></div><div><span>{{consideration.pair2Label}}</span><strong>{{consideration.pair2}}</strong></div></div><p class="scope-note">{{consideration.note}}</p></div>
+      </div>
+    </section>
+  </div>
+</section>
