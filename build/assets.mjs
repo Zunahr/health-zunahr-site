@@ -5,8 +5,8 @@ import path from "node:path";
 export const cssSources = [
   "tokens.css", "base.css",
   "components/button.css", "components/header.css", "components/hero.css",
-  "components/steps.css", "components/calculator.css", "components/note.css",
-  "components/team.css", "components/modal.css", "components/footer.css",
+  "components/steps.css", "components/note.css", "components/footer.css",
+  "components/launch.css",
 ];
 export const fonts = [
   ["PlusJakartaSans-Latin-400.woff2", "Plus Jakarta Sans", "400", "U+0000-00FF,U+2000-206F"],
@@ -25,6 +25,7 @@ export const images = [
   ["img/mark/zunahr-mark-128.webp", 128, 96],
   ["img/mark/zunahr-mark-256.webp", 256, 193],
   ["img/mark/zunahr-mark-512.webp", 512, 385],
+  ["img/social/og-1200x630.jpg", 1200, 630],
   ["img/film-grain.svg", 128, 128],
   ["img/icons/favicon-32.png", 32, 32],
   ["img/icons/apple-touch-icon-180.png", 180, 180],

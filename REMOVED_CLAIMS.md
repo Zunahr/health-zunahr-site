@@ -21,3 +21,21 @@ the substance of the removed copy for review.
 | Footer and language | “Inc.”, Source attribution, compliance/certification marks, product names, uptime claims, and unsupported company identifiers. |
 
 No removed claim is endorsed by this audit record.
+
+## S1 English copy changes
+
+| Section | Removed or changed copy/claim | Replacement |
+| --- | --- | --- |
+| Hero | “We are a small team in Chattogram. We are learning how doctors manage patient serials and follow-up, and working with them on the one thing that costs the most time.” | D2 supporting sentence: “Zunahr helps doctors organize appointment requests, serial information and patient follow-up around the way their chamber already works.” |
+| Hero | “DATA CARE” / “Times and phones only” and the ticker claims “Appointment times only,” “Permission,” and “No data sold.” | Replaced with “WHO WE ARE” / “Three founders” and the neutral ticker “Serials · Follow-up · Chattogram”; no data-handling claim is made. |
+| Hero | Visible `zunahr.com` domain text | Changed to `health.zunahr.com` per D1. |
+| What we help | Module 1 claim that no medical details are needed. | Removed; the card now describes listening to the chamber’s serials and follow-up process. |
+| What we help | Module 3 “one fix, in writing,” “free trial period,” and statements about deciding the trial’s scope and reviewing its effect. | Replaced with a free first conversation to discuss one task and the option of a written proposal; no trial or result is promised. |
+| What we help | Module 4 “DATA” / “KEEP IT SAFE,” patient-data handling, written permission, use of appointment times/phone numbers, no medical details, and no-sale statements. | Replaced with a neutral discussion of the chamber’s current process and a possible next step. |
+| How we work | Booking, missed-visit, and follow-up examples said medical details were not needed and promised free trial periods, trial scope, or a written fix. | Replaced with illustrative listening, task-finding, and conversation/proposal wording; no medical-data or trial statement remains in the English workflow. |
+| Calculator | “At 4.3 weeks per month” did not explicitly identify the doctor's inputs as the source for the monthly value. | Changed to “From your values · 4.3 weeks/month”; the surrounding copy says this is arithmetic and promises no recovery. The monthly/yearly BDT outputs remain illustrative revenue-like values for founder review. |
+| Who we are / contact | Specialty cards promised written free trials; the section claimed patient-data restrictions, written permission, no medical details, and no data sale. The CTA said no medical details were needed. | Cards now describe listening and discussing one task. The data panel now describes the conversation. The CTA carries “Please do not send any private patient data.” |
+| Contact modal | Confirmation said nothing was stored; the status label said “UNSAVED.” | Confirmation now says it opens WhatsApp with the message; the status label is “WA message.” The email field and message structure remain unchanged; there is no promise of an email reply. |
+| Footer and navigation | The visible `doctor.zunahr.com` domain and the US-oriented “No-shows” labels. | Changed the visible domain to `health.zunahr.com` and the navigation/footer labels to “Missed appointments.” |
+| Metadata | The earlier description used exploratory “learning” copy, and the title included the domain. | Updated the title to “Zunahr | Patient serials and follow-up” and the description to the approved D2 statement; no metadata tags were added. |
+| What we help | Cards 01–04 did not distinguish the process steps clearly; cards 03 and 04 repeated discussion of a possible next step. | Reworded the existing slots to distinguish listening to the current process, identifying one real bottleneck, a free first conversation and written proposal, and a focused change only with the doctor's agreement. |

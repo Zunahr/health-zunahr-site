@@ -1,17 +1,5 @@
 {
   "name": "Zunahr",
-  "phone": "[placeholder]",
-  "whatsapp": "[placeholder]",
-  "email": "[placeholder]",
-  "domain": "doctor.zunahr.com",
-  "city": "Chattogram",
-  "country": "BD",
-  "linkedin": "",
-  "addressLine": "",
-  "registrationNumber": "",
-  "founders": [
-    { "name": "Mashhud" },
-    { "name": "Shafayet" },
-    { "name": "Azmayen" }
-  ]
+  "domain": "health.zunahr.com",
+  "whatsapp": ""
 }

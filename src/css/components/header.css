@@ -13,6 +13,7 @@
     gap: 28px;
     align-items: center;
   }
+  .site-menu-toggle { display: none; }
   .site-header__brand { width: fit-content; }
   .site-header__logo, .site-footer__logo {
     width: auto;
