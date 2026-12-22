@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
-  <title>Zunahr | Chamber operations for doctors</title>
-  <meta name="description" content="Zunahr helps doctors understand practical difficulties in chamber operations and discuss a clearly scoped improvement.">
+  <title>Zunahr | Practical chamber operations for doctors</title>
+  <meta name="description" content="Zunahr helps doctors understand chamber processes, identify practical operational difficulties and discuss appropriate improvements.">
   <link rel="canonical" href="https://health.zunahr.com/">
   <link rel="alternate" hreflang="en-BD" href="https://health.zunahr.com/">
   <link rel="alternate" hreflang="bn-BD" href="https://health.zunahr.com/bn/">
@@ -15,13 +15,13 @@
   <link rel="preload" href="assets/fonts/PlusJakartaSans-Latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/img/wordmark/zunahr-wordmark-320.webp" imagesrcset="assets/img/wordmark/zunahr-wordmark-320.webp 320w, assets/img/wordmark/zunahr-wordmark-640.webp 640w, assets/img/wordmark/zunahr-wordmark-960.webp 960w" imagesizes="160px">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="assets/app.437395ec74a5.css">
+  <link rel="stylesheet" href="assets/app.2dd56c2146fc.css">
   <script src="assets/app.js" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_BD">
   <meta property="og:site_name" content="Zunahr">
-  <meta property="og:title" content="Zunahr | Chamber operations for doctors">
-  <meta property="og:description" content="Zunahr helps doctors understand practical difficulties in chamber operations and discuss a clearly scoped improvement.">
+  <meta property="og:title" content="Zunahr | Practical chamber operations for doctors">
+  <meta property="og:description" content="Zunahr helps doctors understand chamber processes, identify practical operational difficulties and discuss appropriate improvements.">
   <meta property="og:url" content="https://health.zunahr.com/">
   <meta property="og:image" content="https://health.zunahr.com/assets/img/social/og-1200x630.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -29,31 +29,120 @@
 </head>
 
 <body>
+<div id="pageBg" aria-hidden="true">
+  <div id="flowField"></div>
+  <div id="heroAura" class="liquid-ribbon-glow"></div>
+  <canvas id="heroDotWave"></canvas>
+  <div class="film-grain"></div>
+</div>
+
 <a class="skip-link" href="#main-content">Skip to main content</a>
-<header class="site-header" id="top">
-  <div class="site-header__inner">
-    <a class="site-header__brand" href="/" aria-label="Zunahr home"><img class="site-header__logo" src="assets/img/wordmark/zunahr-wordmark-320.webp" srcset="assets/img/wordmark/zunahr-wordmark-320.webp 320w, assets/img/wordmark/zunahr-wordmark-640.webp 640w, assets/img/wordmark/zunahr-wordmark-960.webp 960w" sizes="160px" width="320" height="69" alt="Zunahr" decoding="async"></a>
-    <button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Open navigation" data-open-label="Open navigation" data-close-label="Close navigation" data-menu-toggle>Open navigation</button>
-    <nav class="site-nav" id="site-navigation" aria-label="Main navigation" data-site-nav>
-      <a href="#approach">Our approach</a><a href="#process">How we work</a><a href="#about">About</a><a href="#privacy">Patient information</a><a href="#contact">Contact</a>
-    </nav>
-    <a class="site-header__language" href="/bn/" hreflang="bn" lang="bn" aria-label="Read this page in Bangla">বাংলা</a>
+<header class="site-header">
+  <nav class="site-nav-shell" aria-label="Primary navigation">
+    <a class="site-header__brand" href="/" aria-label="Zunahr home"><img class="chrome-z-mark" src="assets/img/mark/zunahr-mark-128.webp" srcset="assets/img/mark/zunahr-mark-128.webp 128w, assets/img/mark/zunahr-mark-256.webp 256w, assets/img/mark/zunahr-mark-512.webp 512w" sizes="38px" width="128" height="96" alt="Zunahr" decoding="async"><span>ZUNAHR</span></a>
+    <div class="site-nav-links">
+      <a href="#modules">Our approach</a><a href="#workflow-engine">A practical process</a><a href="#roi-simulator">Project scope</a><a href="#architecture">The chamber context</a>
+    </div>
+    <div class="site-nav-actions">
+      <span class="nav-status"><i aria-hidden="true"></i>FOR DOCTORS · BANGLADESH</span>
+      <div class="lang-switch" aria-label="Choose page language"><a href="/" hreflang="en" lang="en" aria-current="page">EN</a><a href="/bn/" hreflang="bn" lang="bn" >বাংলা</a></div>
+      <a class="nav-cta" href="#contact">Contact Zunahr</a>
+      <button id="mobileMenuBtn" class="mobile-menu-toggle" type="button" aria-label="Open navigation" data-open-label="Open navigation" data-close-label="Close navigation" aria-expanded="false" aria-controls="site-navigation" data-menu-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </nav>
+  <div id="site-navigation" class="mobile-menu" data-site-nav hidden>
+    <a href="#modules">Our approach</a><a href="#workflow-engine">A practical process</a><a href="#roi-simulator">Project scope</a><a href="#architecture">The chamber context</a><a href="#contact">Contact Zunahr</a>
   </div>
 </header>
 
 <main id="main-content">
-<section class="hero" aria-labelledby="hero-title"><div class="hero__grain" aria-hidden="true"></div><div class="hero__inner"><div class="hero__copy"><p class="eyebrow">For doctors and private chambers in Bangladesh</p><h1 id="hero-title">Practical improvements start with understanding your chamber.</h1><p class="hero__support">Zunahr helps doctors understand how their chambers work, identify a genuine operational difficulty, and discuss an appropriate improvement.</p><div class="hero__actions"><a class="button button--primary" href="#contact">See how we begin</a></div></div><ol class="hero-steps" aria-label="Our four-step approach"><li>Understand the process</li><li>Identify a difficulty</li><li>Discuss an improvement</li><li>Agree on scope</li></ol><img class="hero__mark" src="assets/img/mark/zunahr-mark-128.webp" srcset="assets/img/mark/zunahr-mark-128.webp 128w, assets/img/mark/zunahr-mark-256.webp 256w, assets/img/mark/zunahr-mark-512.webp 512w" sizes="74px" width="128" height="96" alt="Zunahr mark" decoding="async"></div></section>
+<section id="top" class="hero" aria-labelledby="hero-title">
+  <div class="hero-grain"></div>
+  <div class="hero-telemetry shell">
+    <div><strong>FOR PRIVATE-CHAMBER DOCTORS</strong><span>Existing chamber process</span></div>
+    <div><strong>A CONSIDERED START</strong><span>Understand before suggesting</span></div>
+    <div><strong>BEFORE A PROJECT STARTS</strong><span>Individually agreed scope</span></div>
+  </div>
+  <div class="hero-editorial shell">
+    <div class="hero-copy scrim">
+      <div class="hero-kicker"><span>FOR DOCTORS</span><b aria-hidden="true">|</b><span>PRACTICAL CHAMBER OPERATIONS · BANGLADESH</span></div>
+      <h1 id="hero-title">Understand the work. Improve what matters.</h1>
+      <div class="hero-support"><img src="assets/img/mark/zunahr-mark-128.webp" alt="" aria-hidden="true"><p>Zunahr begins by understanding your chamber’s existing process. Together, we clarify a practical operational difficulty and discuss whether an appropriate improvement is worth pursuing. Any paid project is individually scoped.</p></div>
+      <div class="hero-actions"><a href="#modules" class="button button-primary">How we begin <span aria-hidden="true">→</span></a><a href="#workflow-engine" class="button button-quiet">See the process <span aria-hidden="true">↘</span></a></div>
+    </div>
+    <aside class="hero-dashboard" aria-label="A considered process for chamber improvement">
+      <div class="dashboard-heading"><span>A PRACTICAL START</span><span class="dashboard-badge">UNDERSTAND → DISCUSS</span></div>
+      <div class="dashboard-grid">
+        <div><span>01 / UNDERSTAND</span><strong>The current process</strong><small>How work happens today</small></div>
+        <div><span>02 / IDENTIFY</span><strong>A real difficulty</strong><small>Where work becomes difficult</small></div>
+      </div>
+      <div class="dashboard-foot"><div><span>SCOPE</span><strong>Agreed for each project</strong></div><span class="dashboard-mark">Z</span></div>
+    </aside>
+  </div>
+  <div class="hero-wordmark shell"><div class="wordmark-rule"><span>ZUNAHR</span></div><div class="hero-coordinate"><span>HEALTH.ZUNAHR.COM</span><div>UNDERSTAND · DISCUSS · AGREE</div><span>BANGLADESH</span></div></div>
+</section>
 
-<section class="content-section what-section" id="approach" aria-labelledby="approach-title"><div class="section-heading"><p class="section-number">01</p><h2 id="approach-title">Understand the work before suggesting a change.</h2></div><p class="approach-copy">Every chamber has its own way of working. We start by understanding the existing process with the people involved. We then discuss a real operational difficulty and whether an improvement is appropriate.</p></section>
+<section id="modules" class="reference-section module-section" aria-labelledby="modules-title">
+  <div class="section-shell">
+    <div class="section-lead scrim"><div><span class="section-pill">01 // OUR APPROACH</span><h2 id="modules-title">Understand the work before proposing a change.</h2></div><p>Every chamber has its own way of working. We begin with the existing process and the people involved, then discuss a genuine operational difficulty and whether improvement is appropriate.</p></div>
+    <div class="module-grid">
+      <article class="module-card"><div class="module-top"><span class="module-index">MODULE 01</span><span>LISTEN FIRST</span></div><h3>Understand the current process</h3><p>Learn how the work is handled today and what matters to the people involved in the chamber.</p><div class="module-foot"><span>→ How it works now</span><strong>Before proposing change</strong></div></article>
+      <article class="module-card"><div class="module-top"><span class="module-index module-index-cyan">MODULE 02</span><span>CLARIFY</span></div><h3>Find the practical difficulty</h3><p>Describe where an operational difficulty occurs and how it affects the work being discussed.</p><div class="module-foot"><span>→ A real situation</span><strong>Not an assumed problem</strong></div></article>
+      <article class="module-card"><div class="module-top"><span class="module-index">MODULE 03</span><span>CONSIDER</span></div><h3>Discuss an appropriate improvement</h3><p>Consider a possible way forward together, including whether a change is useful and suitable.</p><div class="module-foot"><span>→ Discuss options</span><strong>No result promised</strong></div></article>
+      <article class="module-card"><div class="module-top"><span class="module-index module-index-cyan">MODULE 04</span><span>AGREE</span></div><h3>Define any project together</h3><p>If both sides want to proceed, agree the problem, scope, approach, deliverables, price and handover.</p><div class="module-foot"><span>→ Clear terms first</span><strong>No fixed package</strong></div></article>
+    </div>
+  </div>
+</section>
 
-<section class="content-section how-section" id="process" aria-labelledby="process-title"><div class="section-heading"><p class="section-number">02</p><h2 id="process-title">A clear, considered process</h2></div><ol class="process-grid"><li><span>Understand</span><h3>Learn the existing process</h3><p>Hear how the chamber handles the work today and what matters to the people involved.</p></li><li><span>Identify</span><h3>Clarify a real difficulty</h3><p>Understand where the practical difficulty occurs before suggesting a response.</p></li><li><span>Discuss</span><h3>Consider an improvement</h3><p>Discuss an appropriate way forward together, including what may not be a fit.</p></li><li><span>Agree</span><h3>Set scope and deliverables</h3><p>If both sides decide to proceed, agree the project scope and deliverables before work begins.</p></li></ol></section>
+<section id="workflow-engine" class="reference-section process-section" aria-labelledby="workflow-title">
+  <div class="section-shell process-stack">
+    <div class="process-heading scrim"><div><span class="section-kicker">02 // A PRACTICAL CONVERSATION</span><h2 id="workflow-title">A careful process, from first discussion to clear scope.</h2></div><div class="workflow-labels" aria-label="Three parts of the discussion"><span>01 / UNDERSTAND</span><span>02 / CLARIFY</span><span>03 / DISCUSS</span></div></div>
+    <div class="workflow-console">
+      <div class="console-top"><span><i aria-hidden="true"></i>PROCESS // OBSERVE → UNDERSTAND → CONSIDER</span><span class="console-state">NO COMMITMENT TO PROCEED</span></div>
+      <div class="workflow-steps">
+        <article><div><span>STEP 01</span><span>THE CURRENT WAY</span></div><h3>Hear how the chamber works</h3><p>Understand the existing process and the people involved before suggesting any change.</p></article>
+        <article><div><span>STEP 02</span><span>A REAL DIFFICULTY</span></div><h3>Clarify what is difficult</h3><p>Discuss what happens, where the difficulty arises and whether it is suitable to address.</p></article>
+        <article><div><span>STEP 03</span><span>AN APPROPRIATE RESPONSE</span></div><h3>Consider a way forward</h3><p>Discuss a possible improvement and whether both sides want to define a project.</p></article>
+      </div>
+    </div>
+    <section id="roi-simulator" class="consideration-card" aria-labelledby="consider-title">
+      <div class="consideration-inner">
+        <div class="consideration-copy"><span class="section-kicker">03 // BEFORE ANY PROJECT</span><h3 id="consider-title">Useful work starts with the actual situation.</h3><p>There is no calculator or preset promise for chamber operations. A possible project is considered in context and defined only when the work can be agreed clearly.</p>
+          <div class="consider-list"><div><span>UNDERSTAND</span><strong>What happens in the current process?</strong></div><div><span>CLARIFY</span><strong>Which practical difficulty matters?</strong></div><div><span>AGREE</span><strong>What work and handover are in scope?</strong></div></div>
+        </div>
+        <div class="consideration-side"><div class="scope-feature"><span>PROJECT TERMS</span><strong>Individually agreed</strong><p>The problem, scope, approach, deliverables, price and handover are discussed for each paid engagement.</p></div><div class="scope-pair"><div><span>PACKAGE</span><strong>No fixed offer</strong></div><div><span>OUTCOME</span><strong>No guarantee</strong></div></div><p class="scope-note">A first conversation does not commit either side to a project.</p></div>
+      </div>
+    </section>
+  </div>
+</section>
 
-<section class="content-section who-section" id="about" aria-labelledby="about-title"><div class="section-heading"><p class="section-number">03</p><h2 id="about-title">A bounded project, agreed together</h2></div><p>Zunahr does not assume that every difficulty needs a project. Any proposed work depends on the situation and on what can be agreed clearly. Scope and deliverables are discussed before a project begins; no result is guaranteed.</p></section>
-
-<section class="content-section data-section" id="privacy" aria-labelledby="privacy-title"><div class="section-heading"><p class="section-number">04</p><h2 id="privacy-title">Please do not send patient information.</h2></div><p class="data-section__copy">Do not send patient names, phone numbers, medical records, prescriptions, diagnoses, clinical details, or other information that could identify a patient. WhatsApp and email are external communication services; messages sent through them are handled under the providers’ own policies. This website has no enquiry form.</p></section><section class="content-section contact-section" id="contact" aria-labelledby="contact-title"><div class="section-heading"><p class="section-number">05</p><h2 id="contact-title">Start a conversation</h2></div><p class="contact-unavailable">A verified business WhatsApp number is not yet available for publication. A direct contact link will be shown here once the number is confirmed.</p></section>
+<section id="architecture" class="reference-section context-section" aria-labelledby="context-title">
+  <div class="section-shell">
+    <div class="context-lead scrim"><span class="section-pill">04 // THE CHAMBER CONTEXT</span><h2 id="context-title">Consider the people, the process and the practical limits.</h2><p>A discussion should reflect how a particular chamber operates. These are points to understand, not a pre-set service list.</p></div>
+    <div class="context-grid">
+      <article><span>CONTEXT 01</span><h3>People involved</h3><p>Understand who takes part in the process and what each person needs from it.</p></article>
+      <article><span>CONTEXT 02</span><h3>Work as it happens</h3><p>Look at the real sequence of work, including where information or responsibility moves.</p></article>
+      <article><span>CONTEXT 03</span><h3>Practical constraints</h3><p>Consider what is appropriate for the chamber, what is outside scope and what should remain unchanged.</p></article>
+      <aside class="trust-banner" id="privacy"><div class="trust-copy"><div><i aria-hidden="true"></i><span>PATIENT INFORMATION · PLEASE TAKE CARE</span></div><h3>Do not send identifiable patient information.</h3><p>Do not send patient names, phone numbers, medical records, prescriptions, diagnoses, clinical details or anything else that could identify a patient. WhatsApp is an external communication service and handles messages under its own policies. This website has no contact form and does not collect patient information.</p></div><div class="trust-tags"><span>NO PATIENT DATA</span><span>NO CONTACT FORM</span><span>EXTERNAL SERVICE</span></div></aside>
+    </div>
+  </div>
+</section>
 
 </main>
-<footer class="site-footer"><div class="site-footer__inner"><img class="site-footer__logo" src="assets/img/wordmark/zunahr-wordmark-320.webp" srcset="assets/img/wordmark/zunahr-wordmark-320.webp 320w, assets/img/wordmark/zunahr-wordmark-640.webp 640w, assets/img/wordmark/zunahr-wordmark-960.webp 960w" sizes="140px" width="320" height="69" alt="Zunahr" decoding="async"><p>Zunahr · health.zunahr.com</p></div></footer>
+<section id="contact" class="contact-section" aria-labelledby="contact-title">
+  <div class="section-shell contact-shell">
+    <div class="contact-top"><div><span class="section-kicker">05 // A DIRECT CONVERSATION</span><h2 id="contact-title">Talk through the work.</h2></div><img class="chrome-z-mark contact-mark" src="assets/img/mark/zunahr-mark-128.webp" srcset="assets/img/mark/zunahr-mark-128.webp 128w, assets/img/mark/zunahr-mark-256.webp 256w, assets/img/mark/zunahr-mark-512.webp 512w" sizes="80px" width="128" height="96" alt="Zunahr" decoding="async"></div>
+    <div class="contact-main"><div><p>Contact details will be activated after the business WhatsApp number is verified and ready to monitor. Do not include patient information in a message.</p><div class="contact-actions"><button class="button button-primary button-disabled" type="button" disabled aria-disabled="true">WhatsApp contact not yet available</button><span>A verified business number is required before this contact action can be activated.</span></div></div></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="section-shell contact-bottom">
+    <div class="contact-brand"><img class="chrome-z-mark" src="assets/img/mark/zunahr-mark-128.webp" srcset="assets/img/mark/zunahr-mark-128.webp 128w, assets/img/mark/zunahr-mark-256.webp 256w, assets/img/mark/zunahr-mark-512.webp 512w" sizes="34px" width="128" height="96" alt="Zunahr" decoding="async"><strong>ZUNAHR</strong><span>© Zunahr · health.zunahr.com</span></div>
+    <div class="contact-telemetry"><span>NO FIXED PACKAGE</span><i>•</i><span>SCOPE AGREED FIRST</span><i>•</i><span>DOCTOR-FOCUSED · BANGLADESH</span></div>
+    <div class="contact-links"><a href="#modules">Our approach</a><a href="#roi-simulator">Project scope</a><span>360°</span></div>
+  </div>
+</footer>
 
 </body>
 </html>

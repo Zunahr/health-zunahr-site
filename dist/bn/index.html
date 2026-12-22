@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
-  <title>Zunahr | চিকিৎসকদের চেম্বারের কাজ</title>
-  <meta name="description" content="চিকিৎসকদের চেম্বারের কাজের বাস্তব অসুবিধা বুঝে উপযুক্ত উন্নতি নিয়ে আলোচনা করতে Zunahr সহায়তা করে।">
+  <title>Zunahr | চিকিৎসকদের চেম্বারের কাজের উন্নতি</title>
+  <meta name="description" content="চিকিৎসকদের চেম্বারের কাজ বুঝে বাস্তব পরিচালনাগত অসুবিধা চিহ্নিত করতে এবং উপযুক্ত উন্নতি নিয়ে আলোচনা করতে Zunahr সহায়তা করে।">
   <link rel="canonical" href="https://health.zunahr.com/bn/">
   <link rel="alternate" hreflang="en-BD" href="https://health.zunahr.com/">
   <link rel="alternate" hreflang="bn-BD" href="https://health.zunahr.com/bn/">
@@ -15,13 +15,13 @@
   <link rel="preload" href="../assets/fonts/AnekBangla-Bengali-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="../assets/img/wordmark/zunahr-wordmark-320.webp" imagesrcset="../assets/img/wordmark/zunahr-wordmark-320.webp 320w, ../assets/img/wordmark/zunahr-wordmark-640.webp 640w, ../assets/img/wordmark/zunahr-wordmark-960.webp 960w" imagesizes="160px">
   <link rel="manifest" href="../site.webmanifest">
-  <link rel="stylesheet" href="../assets/app.437395ec74a5.css">
+  <link rel="stylesheet" href="../assets/app.2dd56c2146fc.css">
   <script src="../assets/app.js" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="bn_BD">
   <meta property="og:site_name" content="Zunahr">
-  <meta property="og:title" content="Zunahr | চিকিৎসকদের চেম্বারের কাজ">
-  <meta property="og:description" content="চিকিৎসকদের চেম্বারের কাজের বাস্তব অসুবিধা বুঝে উপযুক্ত উন্নতি নিয়ে আলোচনা করতে Zunahr সহায়তা করে।">
+  <meta property="og:title" content="Zunahr | চিকিৎসকদের চেম্বারের কাজের উন্নতি">
+  <meta property="og:description" content="চিকিৎসকদের চেম্বারের কাজ বুঝে বাস্তব পরিচালনাগত অসুবিধা চিহ্নিত করতে এবং উপযুক্ত উন্নতি নিয়ে আলোচনা করতে Zunahr সহায়তা করে।">
   <meta property="og:url" content="https://health.zunahr.com/bn/">
   <meta property="og:image" content="https://health.zunahr.com/assets/img/social/og-1200x630.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -29,31 +29,120 @@
 </head>
 
 <body>
+<div id="pageBg" aria-hidden="true">
+  <div id="flowField"></div>
+  <div id="heroAura" class="liquid-ribbon-glow"></div>
+  <canvas id="heroDotWave"></canvas>
+  <div class="film-grain"></div>
+</div>
+
 <a class="skip-link" href="#main-content">মূল বিষয়বস্তুতে যান</a>
-<header class="site-header" id="top">
-  <div class="site-header__inner">
-    <a class="site-header__brand" href="/bn/" aria-label="Zunahr-এর মূল পাতা"><img class="site-header__logo" src="../assets/img/wordmark/zunahr-wordmark-320.webp" srcset="../assets/img/wordmark/zunahr-wordmark-320.webp 320w, ../assets/img/wordmark/zunahr-wordmark-640.webp 640w, ../assets/img/wordmark/zunahr-wordmark-960.webp 960w" sizes="160px" width="320" height="69" alt="Zunahr" decoding="async"></a>
-    <button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="নেভিগেশন খুলুন" data-open-label="নেভিগেশন খুলুন" data-close-label="নেভিগেশন বন্ধ করুন" data-menu-toggle>নেভিগেশন খুলুন</button>
-    <nav class="site-nav" id="site-navigation" aria-label="প্রধান নেভিগেশন" data-site-nav>
-      <a href="#approach">আমাদের দৃষ্টিভঙ্গি</a><a href="#process">কাজের ধরন</a><a href="#about">Zunahr সম্পর্কে</a><a href="#privacy">রোগীর তথ্য</a><a href="#contact">যোগাযোগ</a>
-    </nav>
-    <a class="site-header__language" href="/" hreflang="en" lang="en" aria-label="এই পাতাটি ইংরেজিতে পড়ুন">English</a>
+<header class="site-header">
+  <nav class="site-nav-shell" aria-label="প্রধান নেভিগেশন">
+    <a class="site-header__brand" href="/bn/" aria-label="Zunahr-এর মূল পাতা"><img class="chrome-z-mark" src="../assets/img/mark/zunahr-mark-128.webp" srcset="../assets/img/mark/zunahr-mark-128.webp 128w, ../assets/img/mark/zunahr-mark-256.webp 256w, ../assets/img/mark/zunahr-mark-512.webp 512w" sizes="38px" width="128" height="96" alt="Zunahr" decoding="async"><span>ZUNAHR</span></a>
+    <div class="site-nav-links">
+      <a href="#modules">আমাদের দৃষ্টিভঙ্গি</a><a href="#workflow-engine">কাজের ধাপ</a><a href="#roi-simulator">প্রকল্পের পরিধি</a><a href="#architecture">চেম্বারের প্রেক্ষাপট</a>
+    </div>
+    <div class="site-nav-actions">
+      <span class="nav-status"><i aria-hidden="true"></i>চিকিৎসকদের জন্য · বাংলাদেশ</span>
+      <div class="lang-switch" aria-label="পাতার ভাষা বেছে নিন"><a href="/" hreflang="en" lang="en" >EN</a><a href="/bn/" hreflang="bn" lang="bn" aria-current="page">বাংলা</a></div>
+      <a class="nav-cta" href="#contact">Zunahr-এর সঙ্গে কথা বলুন</a>
+      <button id="mobileMenuBtn" class="mobile-menu-toggle" type="button" aria-label="নেভিগেশন খুলুন" data-open-label="নেভিগেশন খুলুন" data-close-label="নেভিগেশন বন্ধ করুন" aria-expanded="false" aria-controls="site-navigation" data-menu-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </nav>
+  <div id="site-navigation" class="mobile-menu" data-site-nav hidden>
+    <a href="#modules">আমাদের দৃষ্টিভঙ্গি</a><a href="#workflow-engine">কাজের ধাপ</a><a href="#roi-simulator">প্রকল্পের পরিধি</a><a href="#architecture">চেম্বারের প্রেক্ষাপট</a><a href="#contact">Zunahr-এর সঙ্গে কথা বলুন</a>
   </div>
 </header>
 
 <main id="main-content">
-<section class="hero" aria-labelledby="hero-title"><div class="hero__grain" aria-hidden="true"></div><div class="hero__inner"><div class="hero__copy"><p class="eyebrow">বাংলাদেশের চিকিৎসক ও ব্যক্তিগত চেম্বারের জন্য</p><h1 id="hero-title">চেম্বারের কাজের বাস্তব অসুবিধা বুঝে, উন্নতির পথ খুঁজি।</h1><p class="hero__support">চেম্বারের কাজ কীভাবে চলে তা বুঝতে, বাস্তব কোনো অসুবিধা চিহ্নিত করতে এবং উপযুক্ত উন্নতি নিয়ে আলোচনা করতে Zunahr চিকিৎসকদের সহায়তা করে।</p><div class="hero__actions"><a class="button button--primary" href="#contact">কাজ শুরুর ধরন দেখুন</a></div></div><ol class="hero-steps" aria-label="আমাদের চারটি ধাপ"><li>কাজের ধরন বোঝা</li><li>অসুবিধা চিহ্নিত করা</li><li>উন্নতি নিয়ে আলোচনা</li><li>কাজের পরিধিতে একমত হওয়া</li></ol><img class="hero__mark" src="../assets/img/mark/zunahr-mark-128.webp" srcset="../assets/img/mark/zunahr-mark-128.webp 128w, ../assets/img/mark/zunahr-mark-256.webp 256w, ../assets/img/mark/zunahr-mark-512.webp 512w" sizes="74px" width="128" height="96" alt="Zunahr-এর প্রতীক" decoding="async"></div></section>
+<section id="top" class="hero" aria-labelledby="hero-title">
+  <div class="hero-grain"></div>
+  <div class="hero-telemetry shell">
+    <div><strong>ব্যক্তিগত চেম্বারের চিকিৎসকদের জন্য</strong><span>চেম্বারের বর্তমান কাজ</span></div>
+    <div><strong>বিবেচনাপূর্ণ শুরু</strong><span>পরামর্শের আগে বোঝা</span></div>
+    <div><strong>প্রকল্প শুরুর আগে</strong><span>আলাদাভাবে ঠিক করা পরিধি</span></div>
+  </div>
+  <div class="hero-editorial shell">
+    <div class="hero-copy scrim">
+      <div class="hero-kicker"><span>চিকিৎসকদের জন্য</span><b aria-hidden="true">|</b><span>চেম্বারের কার্যক্রম · বাংলাদেশ</span></div>
+      <h1 id="hero-title">কাজের ধরন বুঝে, দরকারি উন্নতির কথা বলি।</h1>
+      <div class="hero-support"><img src="../assets/img/mark/zunahr-mark-128.webp" alt="" aria-hidden="true"><p>Zunahr আপনার চেম্বারের বর্তমান কাজের ধরন বুঝে শুরু করে। এরপর বাস্তব পরিচালনাগত অসুবিধা স্পষ্ট করে উপযুক্ত উন্নতি নিয়ে আলোচনা করে। পারিশ্রমিকের প্রতিটি প্রকল্পের পরিধি আলাদাভাবে ঠিক হয়।</p></div>
+      <div class="hero-actions"><a href="#modules" class="button button-primary">কাজের শুরু <span aria-hidden="true">→</span></a><a href="#workflow-engine" class="button button-quiet">ধাপগুলো দেখুন <span aria-hidden="true">↘</span></a></div>
+    </div>
+    <aside class="hero-dashboard" aria-label="চেম্বারের উন্নতি নিয়ে বিবেচনাপূর্ণ কাজের ধাপ">
+      <div class="dashboard-heading"><span>বাস্তবসম্মত শুরু</span><span class="dashboard-badge">বোঝা → আলোচনা</span></div>
+      <div class="dashboard-grid">
+        <div><span>০১ / বোঝা</span><strong>বর্তমান কাজের ধরন</strong><small>এখন কাজটি যেভাবে হয়</small></div>
+        <div><span>০২ / চিহ্নিত করা</span><strong>বাস্তব অসুবিধা</strong><small>কোথায় কাজ কঠিন হয়</small></div>
+      </div>
+      <div class="dashboard-foot"><div><span>পরিধি</span><strong>প্রতিটি প্রকল্পে আলাদাভাবে ঠিক</strong></div><span class="dashboard-mark">Z</span></div>
+    </aside>
+  </div>
+  <div class="hero-wordmark shell"><div class="wordmark-rule"><span>ZUNAHR</span></div><div class="hero-coordinate"><span>health.zunahr.com</span><div>বোঝা · আলোচনা · একমত হওয়া</div><span>বাংলাদেশ</span></div></div>
+</section>
 
-<section class="content-section what-section" id="approach" aria-labelledby="approach-title"><div class="section-heading"><p class="section-number">০১</p><h2 id="approach-title">পরিবর্তনের কথা বলার আগে কাজের ধরন বুঝি।</h2></div><p class="approach-copy">প্রতিটি চেম্বারের কাজের ধরন আলাদা। সংশ্লিষ্ট ব্যক্তিদের সঙ্গে কথা বলে বর্তমান প্রক্রিয়াটি বোঝা দিয়ে আমরা শুরু করি। এরপর বাস্তব কোনো কাজের অসুবিধা এবং সেটি উন্নত করা উপযুক্ত কি না, তা নিয়ে আলোচনা করি।</p></section>
+<section id="modules" class="reference-section module-section" aria-labelledby="modules-title">
+  <div class="section-shell">
+    <div class="section-lead scrim"><div><span class="section-pill">০১ // আমাদের দৃষ্টিভঙ্গি</span><h2 id="modules-title">পরিবর্তনের কথা বলার আগে কাজের ধরন বুঝি।</h2></div><p>প্রতিটি চেম্বারের কাজ আলাদা। বর্তমান প্রক্রিয়া ও সংশ্লিষ্ট ব্যক্তিদের বোঝা দিয়ে শুরু করি। এরপর বাস্তব পরিচালনাগত অসুবিধা এবং উন্নতি উপযুক্ত কি না, তা নিয়ে আলোচনা করি।</p></div>
+    <div class="module-grid">
+      <article class="module-card"><div class="module-top"><span class="module-index">মডিউল ০১</span><span>আগে শুনি</span></div><h3>বর্তমান প্রক্রিয়া বোঝা</h3><p>কাজটি এখন কীভাবে হয় এবং চেম্বারের সঙ্গে যুক্ত ব্যক্তিদের কাছে কোন বিষয়গুলো গুরুত্বপূর্ণ, তা জানা।</p><div class="module-foot"><span>→ এখন যেভাবে চলে</span><strong>পরিবর্তনের পরামর্শের আগে</strong></div></article>
+      <article class="module-card"><div class="module-top"><span class="module-index module-index-cyan">মডিউল ০২</span><span>স্পষ্ট করা</span></div><h3>বাস্তব অসুবিধা চিহ্নিত করা</h3><p>পরিচালনাগত অসুবিধাটি কোথায় হয় এবং আলোচ্য কাজের ওপর কীভাবে প্রভাব ফেলে, তা বোঝা।</p><div class="module-foot"><span>→ বাস্তব পরিস্থিতি</span><strong>অনুমান করা সমস্যা নয়</strong></div></article>
+      <article class="module-card"><div class="module-top"><span class="module-index">মডিউল ০৩</span><span>বিবেচনা করা</span></div><h3>উপযুক্ত উন্নতি নিয়ে আলোচনা</h3><p>কীভাবে এগোনো যেতে পারে তা একসঙ্গে বিবেচনা করা—পরিবর্তনটি উপযোগী কি না, সেটিও দেখা।</p><div class="module-foot"><span>→ সম্ভাব্য পথ নিয়ে কথা</span><strong>ফলাফলের নিশ্চয়তা নেই</strong></div></article>
+      <article class="module-card"><div class="module-top"><span class="module-index module-index-cyan">মডিউল ০৪</span><span>একমত হওয়া</span></div><h3>প্রকল্পের শর্ত একসঙ্গে ঠিক করা</h3><p>দুই পক্ষ এগোতে চাইলে সমস্যা, কাজের পরিধি, পদ্ধতি, প্রদানযোগ্য বিষয়, মূল্য ও হস্তান্তরে একমত হওয়া।</p><div class="module-foot"><span>→ আগে স্পষ্ট শর্ত</span><strong>নির্দিষ্ট প্যাকেজ নেই</strong></div></article>
+    </div>
+  </div>
+</section>
 
-<section class="content-section how-section" id="process" aria-labelledby="process-title"><div class="section-heading"><p class="section-number">০২</p><h2 id="process-title">স্পষ্ট ও বিবেচনাপূর্ণ কাজের ধাপ</h2></div><ol class="process-grid"><li><span>বোঝা</span><h3>বর্তমান কাজের ধরন জানা</h3><p>চেম্বারে কাজটি এখন কীভাবে হয় এবং সংশ্লিষ্ট ব্যক্তিদের কাছে কোন বিষয়গুলো গুরুত্বপূর্ণ, তা শুনি।</p></li><li><span>চিহ্নিত করা</span><h3>বাস্তব অসুবিধা বোঝা</h3><p>কোনো পদক্ষেপের কথা বলার আগে কাজের অসুবিধাটি কোথায় হচ্ছে, তা বোঝার চেষ্টা করি।</p></li><li><span>আলোচনা</span><h3>উন্নতির উপায় বিবেচনা</h3><p>কী করা উপযুক্ত হতে পারে, তা একসঙ্গে আলোচনা করি—কোনটি উপযুক্ত নয়, সেটিও বিবেচনায় রাখি।</p></li><li><span>একমত হওয়া</span><h3>কাজের পরিধি ও প্রদানযোগ্য বিষয় নির্ধারণ</h3><p>দুই পক্ষই এগোতে চাইলে কাজ শুরুর আগে প্রকল্পের পরিধি এবং কী কী দেওয়া হবে, তা নির্দিষ্ট করে একমত হই।</p></li></ol></section>
+<section id="workflow-engine" class="reference-section process-section" aria-labelledby="workflow-title">
+  <div class="section-shell process-stack">
+    <div class="process-heading scrim"><div><span class="section-kicker">০২ // বাস্তব আলোচনা</span><h2 id="workflow-title">প্রথম আলোচনা থেকে স্পষ্ট পরিধি—ধাপে ধাপে।</h2></div><div class="workflow-labels" aria-label="আলোচনার তিনটি অংশ"><span>০১ / বোঝা</span><span>০২ / স্পষ্ট করা</span><span>০৩ / আলোচনা</span></div></div>
+    <div class="workflow-console">
+      <div class="console-top"><span><i aria-hidden="true"></i>প্রক্রিয়া // দেখা → বোঝা → বিবেচনা</span><span class="console-state">এগোনোর বাধ্যবাধকতা নেই</span></div>
+      <div class="workflow-steps">
+        <article><div><span>ধাপ ০১</span><span>বর্তমান কাজ</span></div><h3>চেম্বারের কাজের ধরন জানা</h3><p>কোনো পরিবর্তনের কথা বলার আগে বর্তমান প্রক্রিয়া ও সংশ্লিষ্ট ব্যক্তিদের বোঝা।</p></article>
+        <article><div><span>ধাপ ০২</span><span>বাস্তব অসুবিধা</span></div><h3>কোন বিষয়টি কঠিন তা স্পষ্ট করা</h3><p>কী ঘটে, কোথায় অসুবিধা হয় এবং সেটি নিয়ে কাজ করা উপযুক্ত কি না, তা আলোচনা করা।</p></article>
+        <article><div><span>ধাপ ০৩</span><span>উপযুক্ত পদক্ষেপ</span></div><h3>এগোনোর পথ বিবেচনা</h3><p>সম্ভাব্য উন্নতি নিয়ে কথা বলা এবং দুই পক্ষ প্রকল্পের শর্ত ঠিক করতে চায় কি না দেখা।</p></article>
+      </div>
+    </div>
+    <section id="roi-simulator" class="consideration-card" aria-labelledby="consider-title">
+      <div class="consideration-inner">
+        <div class="consideration-copy"><span class="section-kicker">০৩ // প্রকল্পের আগে</span><h3 id="consider-title">বাস্তব পরিস্থিতি বুঝেই উপযুক্ত কাজ শুরু হয়।</h3><p>চেম্বারের কাজ নিয়ে এখানে কোনো ক্যালকুলেটর বা আগে থেকে ঠিক করা প্রতিশ্রুতি নেই। পরিস্থিতি বুঝে এবং স্পষ্টভাবে একমত হলেই সম্ভাব্য প্রকল্পের পরিধি নির্ধারণ করা হয়।</p>
+          <div class="consider-list"><div><span>বোঝা</span><strong>বর্তমান প্রক্রিয়ায় কী ঘটে?</strong></div><div><span>স্পষ্ট করা</span><strong>কোন বাস্তব অসুবিধাটি গুরুত্বপূর্ণ?</strong></div><div><span>একমত হওয়া</span><strong>কোন কাজ ও হস্তান্তর পরিধির মধ্যে?</strong></div></div>
+        </div>
+        <div class="consideration-side"><div class="scope-feature"><span>প্রকল্পের শর্ত</span><strong>প্রতিটি ক্ষেত্রে আলাদা</strong><p>পারিশ্রমিকের প্রতিটি কাজের সমস্যা, পরিধি, পদ্ধতি, প্রদানযোগ্য বিষয়, মূল্য ও হস্তান্তর নিয়ে আলোচনা হয়।</p></div><div class="scope-pair"><div><span>প্যাকেজ</span><strong>নির্দিষ্ট নয়</strong></div><div><span>ফলাফল</span><strong>নিশ্চয়তা নেই</strong></div></div><p class="scope-note">প্রথমবার কথা বললেই কোনো পক্ষ প্রকল্পে সম্মত হয়েছে—এমন নয়।</p></div>
+      </div>
+    </section>
+  </div>
+</section>
 
-<section class="content-section who-section" id="about" aria-labelledby="about-title"><div class="section-heading"><p class="section-number">০৩</p><h2 id="about-title">প্রকল্পের পরিধি আগে থেকেই ঠিক হয়</h2></div><p>প্রতিটি অসুবিধার জন্য প্রকল্প দরকার—এমন ধরে নেওয়া হয় না। পরিস্থিতি এবং দুই পক্ষের স্পষ্ট সম্মতির ওপর প্রস্তাবিত কাজ নির্ভর করে। প্রকল্প শুরুর আগে কাজের পরিধি এবং কী কী দেওয়া হবে, তা নিয়ে আলোচনা হয়; কোনো ফলাফলের নিশ্চয়তা দেওয়া হয় না।</p></section>
-
-<section class="content-section data-section" id="privacy" aria-labelledby="privacy-title"><div class="section-heading"><p class="section-number">04</p><h2 id="privacy-title">রোগীর তথ্য পাঠাবেন না।</h2></div><p class="data-section__copy">রোগীর নাম, ফোন নম্বর, চিকিৎসার নথি, প্রেসক্রিপশন, রোগনির্ণয়, চিকিৎসা-সংক্রান্ত বিবরণ বা রোগীকে শনাক্ত করা যায় এমন কোনো তথ্য পাঠাবেন না। WhatsApp ও ইমেইল বাইরের যোগাযোগসেবা; সেখানে পাঠানো বার্তা সংশ্লিষ্ট সেবাদাতার নীতিমালা অনুযায়ী ব্যবহৃত হয়। এই ওয়েবসাইটে কোনো যোগাযোগ ফর্ম নেই।</p></section><section class="content-section contact-section" id="contact" aria-labelledby="contact-title"><div class="section-heading"><p class="section-number">05</p><h2 id="contact-title">কথা শুরু করুন</h2></div><p class="contact-unavailable">প্রকাশের জন্য যাচাইকৃত ব্যবসায়িক WhatsApp নম্বর এখনো পাওয়া যায়নি। নম্বর নিশ্চিত হলে এখানে সরাসরি যোগাযোগের লিংক দেওয়া হবে।</p></section>
+<section id="architecture" class="reference-section context-section" aria-labelledby="context-title">
+  <div class="section-shell">
+    <div class="context-lead scrim"><span class="section-pill">০৪ // চেম্বারের প্রেক্ষাপট</span><h2 id="context-title">মানুষ, কাজের ধরন ও বাস্তব সীমাবদ্ধতা বিবেচনা করি।</h2><p>আলোচনায় নির্দিষ্ট চেম্বারের কাজের ধরন প্রতিফলিত হওয়া দরকার। এগুলো বোঝার বিষয়, আগে থেকে ঠিক করা সেবার তালিকা নয়।</p></div>
+    <div class="context-grid">
+      <article><span>প্রেক্ষাপট ০১</span><h3>সংশ্লিষ্ট ব্যক্তিরা</h3><p>প্রক্রিয়ায় কারা যুক্ত এবং প্রত্যেকের কী প্রয়োজন, তা বোঝা।</p></article>
+      <article><span>প্রেক্ষাপট ০২</span><h3>কাজ যেভাবে হয়</h3><p>কাজের বাস্তব ধাপগুলো দেখা—তথ্য বা দায়িত্ব কোথায় একজনের কাছ থেকে অন্যজনের কাছে যায়, সেটিসহ।</p></article>
+      <article><span>প্রেক্ষাপট ০৩</span><h3>বাস্তব সীমাবদ্ধতা</h3><p>চেম্বারের জন্য কী উপযুক্ত, কোনটি পরিধির বাইরে এবং কোন বিষয় অপরিবর্তিত থাকা উচিত, তা বিবেচনা করা।</p></article>
+      <aside class="trust-banner" id="privacy"><div class="trust-copy"><div><i aria-hidden="true"></i><span>রোগীর তথ্য · অনুগ্রহ করে সতর্ক থাকুন</span></div><h3>রোগীকে শনাক্ত করা যায় এমন তথ্য পাঠাবেন না।</h3><p>রোগীর নাম, ফোন নম্বর, চিকিৎসার নথি, প্রেসক্রিপশন, রোগনির্ণয়, চিকিৎসা-সংক্রান্ত বিবরণ বা রোগীকে শনাক্ত করা যায় এমন কিছু পাঠাবেন না। WhatsApp বাইরের যোগাযোগসেবা; সেখানে পাঠানো বার্তা সেবাদাতার নিজস্ব নীতিমালা অনুযায়ী ব্যবহৃত হয়। এই ওয়েবসাইটে যোগাযোগ ফর্ম নেই এবং রোগীর তথ্য সংগ্রহ করা হয় না।</p></div><div class="trust-tags"><span>রোগীর তথ্য নয়</span><span>যোগাযোগ ফর্ম নেই</span><span>বাইরের সেবা</span></div></aside>
+    </div>
+  </div>
+</section>
 
 </main>
-<footer class="site-footer"><div class="site-footer__inner"><img class="site-footer__logo" src="../assets/img/wordmark/zunahr-wordmark-320.webp" srcset="../assets/img/wordmark/zunahr-wordmark-320.webp 320w, ../assets/img/wordmark/zunahr-wordmark-640.webp 640w, ../assets/img/wordmark/zunahr-wordmark-960.webp 960w" sizes="140px" width="320" height="69" alt="Zunahr" decoding="async"><p>Zunahr · health.zunahr.com</p></div></footer>
+<section id="contact" class="contact-section" aria-labelledby="contact-title">
+  <div class="section-shell contact-shell">
+    <div class="contact-top"><div><span class="section-kicker">০৫ // সরাসরি কথা বলুন</span><h2 id="contact-title">কাজটি নিয়ে আলোচনা করুন।</h2></div><img class="chrome-z-mark contact-mark" src="../assets/img/mark/zunahr-mark-128.webp" srcset="../assets/img/mark/zunahr-mark-128.webp 128w, ../assets/img/mark/zunahr-mark-256.webp 256w, ../assets/img/mark/zunahr-mark-512.webp 512w" sizes="80px" width="128" height="96" alt="Zunahr" decoding="async"></div>
+    <div class="contact-main"><div><p>ব্যবসায়িক WhatsApp নম্বর যাচাই করে যোগাযোগের জন্য প্রস্তুত হলে তথ্যটি চালু করা হবে। কোনো বার্তায় রোগীর তথ্য দেবেন না।</p><div class="contact-actions"><button class="button button-primary button-disabled" type="button" disabled aria-disabled="true">WhatsApp যোগাযোগ এখনো চালু নয়</button><span>যাচাইকৃত ব্যবসায়িক নম্বর না পাওয়া পর্যন্ত এই যোগাযোগের সুবিধা চালু হবে না।</span></div></div></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="section-shell contact-bottom">
+    <div class="contact-brand"><img class="chrome-z-mark" src="../assets/img/mark/zunahr-mark-128.webp" srcset="../assets/img/mark/zunahr-mark-128.webp 128w, ../assets/img/mark/zunahr-mark-256.webp 256w, ../assets/img/mark/zunahr-mark-512.webp 512w" sizes="34px" width="128" height="96" alt="Zunahr" decoding="async"><strong>ZUNAHR</strong><span>© Zunahr · health.zunahr.com</span></div>
+    <div class="contact-telemetry"><span>নির্দিষ্ট প্যাকেজ নেই</span><i>•</i><span>আগে পরিধিতে একমত</span><i>•</i><span>চিকিৎসকদের জন্য · বাংলাদেশ</span></div>
+    <div class="contact-links"><a href="#modules">আমাদের দৃষ্টিভঙ্গি</a><a href="#roi-simulator">প্রকল্পের পরিধি</a><span>360°</span></div>
+  </div>
+</footer>
 
 </body>
 </html>
