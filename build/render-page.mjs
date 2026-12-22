@@ -27,64 +27,50 @@ export async function renderPartial(root, file, context) {
 }
 
 export async function makePage({ root, locale, route, text, site, cssName, assets }) {
+  const base = locale === "bn" ? "../" : "";
   const page = {
     path: route,
+    homeUrl: locale === "bn" ? "/bn/" : "/",
     switchUrl: locale === "en" ? "/bn/" : "/",
     switchLang: locale === "en" ? "bn" : "en",
   };
-  const assetUrl = (file) => `${locale === "bn" ? "../" : ""}assets/${file}`;
+  const assetUrl = (file) => `${base}assets/${file}`;
   const sourcesFor = (files) => files.map(([file, width]) => `${assetUrl(file)} ${width}w`).join(", ");
   const imageTag = (files, className, alt, sizes) => {
     const [file, width, height] = files[0];
     return `<img class="${className}" src="${assetUrl(file)}" srcset="${sourcesFor(files)}" sizes="${sizes}" width="${width}" height="${height}" alt="${escapeHtml(alt)}" decoding="async">`;
   };
-  const headerLogo = imageTag(assets.wordmarks, "site-header__logo", text.header.logoAlt, "160px");
-  const footerLogo = imageTag(assets.wordmarks, "site-footer__logo", text.footer.logoAlt, "140px");
-  const markImage = imageTag(assets.marks, "hero__mark", text.hero.markAlt, "44px");
-  const modalMark = imageTag(assets.marks, "contact-modal__mark", text.hero.markAlt, "40px");
-  const fontFile = text.meta.fontPreload;
-  const fontPreload = assets.copied.has(`assets/fonts/${fontFile}`)
-    ? `<link rel="preload" href="${assetUrl(`fonts/${fontFile}`)}" as="font" type="font/woff2" crossorigin>`
-    : "";
-  const registrationLine = site.registrationNumber
-    ? `<div><dt>${escapeHtml(text.contact.registrationLabel)}</dt><dd>${escapeHtml(site.registrationNumber)}</dd></div>`
-    : "";
-  const footerRegistration = site.registrationNumber
-    ? `<p>${escapeHtml(text.contact.registrationLabel)}: ${escapeHtml(site.registrationNumber)}</p>`
-    : "";
-  const founders = site.founders.map(({ name }) => (
-    `<article class="who-person"><h3>${escapeHtml(name)}</h3><p>${escapeHtml(text.who.rolePlaceholder)}</p></article>`
-  )).join("\n");
+  const whatsappNumber = String(site.whatsapp || "").replace(/\D/g, "");
+  const whatsappAction = /^\d{8,15}$/.test(whatsappNumber)
+    ? `<a class="button button--primary" href="https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text.contact.whatsappMessage)}" target="_blank" rel="noopener noreferrer">${escapeHtml(text.contact.whatsappCta)}</a>`
+    : `<p class="contact-unavailable">${escapeHtml(text.contact.copy)}</p>`;
   const context = {
     ...text,
     page,
     site,
-    contact: { ...text.contact, registrationLine: raw("") },
-    footer: { ...text.footer, registrationLine: raw(footerRegistration) },
-    who: { ...text.who, founders: raw(founders) },
     brand: {
-      header: raw(headerLogo),
-      footer: raw(footerLogo),
-      mark: raw(markImage),
-      modalMark: raw(modalMark),
+      header: raw(imageTag(assets.wordmarks, "site-header__logo", text.header.logoAlt, "160px")),
+      footer: raw(imageTag(assets.wordmarks, "site-footer__logo", text.footer.logoAlt, "140px")),
+      mark: raw(imageTag(assets.marks, "hero__mark", text.hero.markAlt, "74px")),
     },
+    contact: { ...text.contact, action: raw(whatsappAction) },
     build: {
-      cssPath: `${locale === "bn" ? "../" : ""}assets/`,
-      cssName,
-      jsPath: `${locale === "bn" ? "../" : ""}assets/app.js`,
+      cssPath: `${base}assets/`, cssName,
+      jsPath: `${base}assets/app.js`,
+      manifestPath: `${base}site.webmanifest`,
     },
     head: {
-      faviconLinks: raw(assets.faviconLinks),
-      fontPreload: raw(fontPreload),
+      faviconLinks: raw(assets.faviconLinks.replaceAll('href="assets/', `href="${base}assets/`)),
+      fontPreload: raw(assets.copied.has(`assets/fonts/${text.meta.fontPreload}`)
+        ? `<link rel="preload" href="${assetUrl(`fonts/${text.meta.fontPreload}`)}" as="font" type="font/woff2" crossorigin>` : ""),
       logoPreload: raw(`<link rel="preload" as="image" href="${assetUrl(assets.wordmarks[0][0])}" imagesrcset="${sourcesFor(assets.wordmarks)}" imagesizes="160px">`),
+      socialImage: `https://${site.domain}/assets/img/social/og-1200x630.jpg`,
+      lang: locale === "bn" ? "bn-BD" : "en-BD",
+      structuredData: raw(`<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: site.name, url: `https://${site.domain}/`, logo: `https://${site.domain}/assets/img/wordmark/zunahr-wordmark-960.webp` })}</script>`),
     },
   };
-  const partialNames = [
-    "head.html", "header.html", "hero.html", "what.html", "how.html",
-    "calculator.html", "privacy.html", "who.html", "contact.html",
-    "modal.html", "footer.html",
-  ];
-  const rendered = await Promise.all(partialNames.map((file) => renderPartial(root, file, context)));
-  const [head, header, hero, what, how, calculator, privacy, who, contact, modal, footer] = rendered;
-  return `<!doctype html>\n<html lang="${locale}">\n${head}\n<body data-whatsapp="${escapeHtml(site.whatsapp)}">\n${header}\n<main>\n${hero}\n${what}\n${how}\n${calculator}\n${privacy}\n${who}\n${contact}\n</main>\n${modal}\n${footer}\n</body>\n</html>\n`;
+  const names = ["head.html", "header.html", "hero.html", "what.html", "how.html", "who.html", "contact.html", "footer.html"];
+  const parts = await Promise.all(names.map((file) => renderPartial(root, file, context)));
+  const [head, header, hero, what, how, who, contact, footer] = parts;
+  return `<!doctype html>\n<html lang="${context.head.lang}">\n${head}\n<body>\n${header}\n<main id="main-content">\n${hero}\n${what}\n${how}\n${who}\n${contact}\n</main>\n${footer}\n</body>\n</html>\n`;
 }

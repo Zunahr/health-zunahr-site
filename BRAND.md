@@ -31,13 +31,23 @@
 - Keep focus indicators visible, motion reduced when requested by the user,
   and text/link contrast above the checked minimums.
 
-## Content
+## Content and implementation boundary (updated 2026-12-22)
 
-- The audience is doctors in Chattogram; describe only the current listening
-  and trial process.
-- The calculator is arithmetic on visitor-entered values, not a recovery
-  promise.
-- Explain the limited patient-data handling exactly as approved in the page
-  content. Do not add medical details, tracking, analytics, or unverified
-  service, compliance, or outcome claims.
-- Keep contact and founder-role placeholders until verified.
+- The initial audience is doctors and private-chamber decision-makers in
+  Bangladesh. Do not narrow the brand permanently to one city or specialty.
+- Describe the approved operational-improvement approach: understand an
+  existing chamber process, identify a genuine difficulty, discuss an
+  appropriate improvement, and agree a bounded scope and deliverables.
+- Do not publish a fixed package, public price, guaranteed result, unverified
+  customer evidence, credentials, founder details, or trial offer.
+- Do not collect patient information. Warn visitors not to send patient names,
+  phone numbers, records, prescriptions, diagnoses, clinical details, or other
+  identifying information. Describe WhatsApp and email as external services
+  without unsupported privacy guarantees.
+- The calculator, workflow tabs, and contact modal are not part of the
+  canonical rendered launch page. Keep their historical source files intact;
+  do not add them to the build without a new approved decision.
+- English and Bangla are both launch content. Bangla translation is drafted
+  but requires native-speaker review before publication.
+- Contact is not active until a verified monitored business WhatsApp number is
+  configured. Do not substitute guessed values or an unverified email.

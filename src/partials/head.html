@@ -5,17 +5,22 @@
   <title>{{meta.title}}</title>
   <meta name="description" content="{{meta.description}}">
   <link rel="canonical" href="https://{{site.domain}}{{page.path}}">
-  <link rel="alternate" hreflang="en" href="https://{{site.domain}}/">
-  <link rel="alternate" hreflang="bn" href="https://{{site.domain}}/bn/">
+  <link rel="alternate" hreflang="en-BD" href="https://{{site.domain}}/">
+  <link rel="alternate" hreflang="bn-BD" href="https://{{site.domain}}/bn/">
   <link rel="alternate" hreflang="x-default" href="https://{{site.domain}}/">
   {{head.faviconLinks}}
   {{head.fontPreload}}
   {{head.logoPreload}}
+  <link rel="manifest" href="{{build.manifestPath}}">
   <link rel="stylesheet" href="{{build.cssPath}}{{build.cssName}}">
   <script src="{{build.jsPath}}" defer></script>
+  <meta property="og:type" content="website">
   <meta property="og:locale" content="{{meta.ogLocale}}">
   <meta property="og:site_name" content="{{site.name}}">
   <meta property="og:title" content="{{meta.title}}">
   <meta property="og:description" content="{{meta.description}}">
   <meta property="og:url" content="https://{{site.domain}}{{page.path}}">
+  <meta property="og:image" content="{{head.socialImage}}">
+  <meta name="twitter:card" content="summary_large_image">
+  {{head.structuredData}}
 </head>

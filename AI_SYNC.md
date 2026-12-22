@@ -1,15 +1,17 @@
 # Zunahr health-site sync
 
-Last updated: 2026-12-21
+Last updated: 2026-12-22
 
 ## Current stage
 
-**Stage S1 — English copy only: complete and pushed.** Final copy commit:
-`805687b16fe55d05ee31e73fab52c917043ac075` on `s1-words`. No layout, style,
-element, class, or Bangla copy changed. Text, claim, class-list, and
-protected-hash checks passed. The text-masked screenshot comparison remains
-unverified; do not claim a visual threshold pass. D1–D4 are set; D5–D6 remain
-deferred. Stop before S2.
+**Implementation under the founder's complete-website mandate.** The canonical
+source is the generated bilingual architecture; the original and S1 design
+copy are preserved references. Production build and static output checks pass.
+The verified monitored WhatsApp number, native Bangla review, founder content
+verification, browser visual/accessibility review, and authorized production
+configuration remain open. Use the existing `s1-words` branch and configured
+`origin` for source versioning; production remains unpublished. Historical S1
+evidence follows.
 
 ## Authority and audit report
 
@@ -170,3 +172,38 @@ git log -3 --oneline --decorate
 
 Expected copy commit is `805687b16fe55d05ee31e73fab52c917043ac075` on
 `s1-words`. Do not start S2 or performance work without further instruction.
+
+## Implementation execution update — 2026-12-22
+
+The earlier S1 stop instruction above is historical and is superseded by the
+founder's complete-website mandate. The canonical generated bilingual
+architecture is now the only maintained source. `site/index.html` and
+`design/original/zunahr_doctors.original.html` remain preserved references.
+
+- The generated English `/` and Bangla `/bn/` pages now use the approved
+  doctor/chamber operational-improvement positioning and four static steps.
+- The rendered output omits workflow tabs, calculator, modal, form, founder
+  placeholders, third-party tracking and storage. Legacy source files remain
+  preserved but are not imported into the page.
+- Patient-information warnings appear in both locales. No public price or
+  unsupported service/trial/result claim is emitted.
+- Production build and `tests/verify.mjs` pass; locale key parity is 57.
+- Static response header rules include a restrictive CSP and baseline security headers; live header delivery is unverified.
+- WhatsApp is not configured because no verified monitored business number
+  was supplied. The page emits no dead contact link. Native Bangla review,
+  founder fact/offer/privacy approval, browser visual/accessibility checks,
+  and authorized domain/hosting/deployment remain required.
+- Founder demo server is running at `http://localhost:4173/` and
+  `/bn/`; both pages and referenced JS/CSS returned HTTP 200. No browser visual
+  review at 390px and 1280px is claimed. Production has not been launched or
+  changed.
+- The existing `s1-words` upstream was verified before the website release.
+  Git commit/push state is represented by the branch and its upstream.
+- Protected original and S1 working-copy SHA-256 values remain unchanged at
+  `16d3ab70b4cbb2bd9229698090ad19a3c9b38bae3e4d9f304c43c11cc2a97c56` and
+  `1bc0ac8ac0cfa7e14326499f95a06b6c23416df4e2b1fecb56b0f6c0517fe4b1`.
+
+See `CURRENT_PROJECT_HANDOFF.md`, `DECISION_REGISTER.md`,
+`RESEARCH_AND_EVIDENCE_REGISTER.md`, and `DELIVERABLE_INDEX.md` for current
+status. Do not treat this static build as production-ready until the recorded
+external and browser-review gates are satisfied.

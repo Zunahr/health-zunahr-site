@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://doctor.zunahr.com/sitemap.xml
+Sitemap: https://health.zunahr.com/sitemap.xml

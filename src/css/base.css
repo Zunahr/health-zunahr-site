@@ -57,22 +57,18 @@
 }
 
 @layer overrides {
-  html[lang="bn"] body {
+  html[lang^="bn"] body {
     font-family: var(--font-bangla);
     font-size: 19px;
     line-height: 1.75;
   }
-  html[lang="bn"] h1, html[lang="bn"] h2, html[lang="bn"] h3 {
+  html[lang^="bn"] h1, html[lang^="bn"] h2, html[lang^="bn"] h3 {
     letter-spacing: 0;
     line-height: 1.35;
   }
-  html[lang="bn"] .eyebrow,
-  html[lang="bn"] .section-number,
-  html[lang="bn"] .calculator__examples,
-  html[lang="bn"] .calculator__unit { font-family: var(--font-bangla); }
-  html[lang="bn"] .range-control output,
-  html[lang="bn"] .calculator__calculation,
-  html[lang="bn"] .hero-steps span { font-family: var(--font-bangla); }
+  html[lang^="bn"] .eyebrow,
+  html[lang^="bn"] .section-number,
+  html[lang^="bn"] .hero-steps span { font-family: var(--font-bangla); }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after {
